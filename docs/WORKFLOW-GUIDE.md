@@ -3,7 +3,7 @@
 > **How to go from zero to a shipped game using the Agent Architecture.**
 >
 > This guide walks you through every phase of game development using the
-> 49-agent system, 75 slash commands, and 15 automated hooks. It assumes you
+> 50-agent system, 75 slash commands, and 15 automated hooks. It assumes you
 > have Claude Code installed and are working from the project root.
 >
 > The pipeline has 7 phases. At `rigor: standard` and `full`, each phase has
@@ -288,7 +288,8 @@ Or with a specific engine:
 **Why this matters:** Once you set the engine, the system knows which
 engine-specialist agents to use. If you pick Godot, agents like
 `godot-specialist`, `godot-gdscript-specialist`, and `godot-shader-specialist`
-become your go-to experts.
+become your go-to experts. A Web project built with Phaser gets
+`phaser-specialist`.
 
 ### Step 1.4: Decompose Your Concept Into Systems
 
@@ -1390,7 +1391,7 @@ Tier 3 (Specialists):  gameplay-programmer, engine-programmer,
                        qa-tester, performance-analyst, devops-engineer,
                        analytics-engineer, accessibility-specialist,
                        live-ops-designer, prototyper, security-engineer,
-                       community-manager, godot-specialist,
+                       community-manager, godot-specialist, phaser-specialist,
                        godot-gdscript-specialist, godot-shader-specialist,
                        godot-csharp-specialist, godot-gdextension-specialist,
                        unity-specialist, unity-dots-specialist,
@@ -1564,6 +1565,7 @@ Reads existing code and generates GDD-format design documentation from it.
 | Audit security | `security-engineer` | 3 |
 | Communicate with players | `community-manager` | 3 |
 | Godot-specific help | `godot-specialist` | 3 |
+| Phaser-specific help | `phaser-specialist` | 3 |
 | GDScript-specific help | `godot-gdscript-specialist` | 3 |
 | Godot shader help | `godot-shader-specialist` | 3 |
 | GDExtension modules | `godot-gdextension-specialist` | 3 |

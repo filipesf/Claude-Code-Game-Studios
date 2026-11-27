@@ -1027,6 +1027,15 @@ agents:
     last_category_result: ""
     category: engine
 
+  # Engine Specialists — Web (Phaser)
+  - name: phaser-specialist
+    spec: studio-tests/agents/engine/phaser/phaser-specialist.md
+    last_spec: ""
+    last_spec_result: ""
+    last_category: ""
+    last_category_result: ""
+    category: engine
+
   - name: godot-gdscript-specialist
     spec: studio-tests/agents/engine/godot/godot-gdscript-specialist.md
     last_spec: ""

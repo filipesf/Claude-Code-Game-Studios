@@ -83,8 +83,8 @@ Modes:
 
 ## 9. Update Agent Instructions
 
-On Web there is no engine specialist agent: skip this section and say so
-(`references/web.md`, W7).
+On Web, skip this section and say so (`references/web.md`, W7). For the Phaser
+starter, the `phaser-docs` entry in `.mcp.json` is written in Web's W2 step.
 
 Ask: "May I add a Version Awareness section to the engine specialist agent files?" before making any edits.
 

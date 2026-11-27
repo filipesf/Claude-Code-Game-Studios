@@ -2103,9 +2103,16 @@ EOF
       godot)   sp_primary="godot-specialist" ;;
       unity)   sp_primary="unity-specialist" ;;
       unreal*) sp_primary="unreal-specialist" ;;
-      # No web specialist: engine work on Web goes to lead-programmer,
-      # against docs/engine-reference/web/.
-      web)     sp_primary="lead-programmer" ;;
+      # Web: phaser-specialist when the project uses Phaser (engine.rendering
+      # starts with "Phaser", else a "phaser" dependency in package.json);
+      # otherwise lead-programmer, against docs/engine-reference/web/.
+      web)     sp_primary="lead-programmer"
+               case "$(printf '%s' "$(_rc_yaml "$_YH_ROOT/project.yaml" engine.rendering)" | tr '[:upper:]' '[:lower:]')" in
+                 phaser*) sp_primary="phaser-specialist" ;;
+                 *) if [ -f "$_YH_ROOT/package.json" ] && grep -Eq '"phaser"[[:space:]]*:' "$_YH_ROOT/package.json" 2>/dev/null; then
+                      sp_primary="phaser-specialist"
+                    fi ;;
+               esac ;;
       *)       sp_primary="" ;;
     esac
     sp_psrc="engine.name"

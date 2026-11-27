@@ -64,6 +64,7 @@ session's model.
 | `unreal-specialist` | Unreal Engine 5 | Blueprint vs C++, GAS overview, UE subsystems, Unreal optimization |
 | `unity-specialist` | Unity | MonoBehaviour vs DOTS, Addressables, URP/HDRP, Unity optimization |
 | `godot-specialist` | Godot 4 | GDScript patterns, node/scene architecture, signals, Godot optimization |
+| `phaser-specialist` | Web (Phaser 4) | Scenes, game objects, Arcade/Matter physics, loader, input, Phaser docs MCP checks |
 
 ### Unreal Engine Sub-Specialists
 

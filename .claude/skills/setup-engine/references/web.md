@@ -9,7 +9,7 @@ Sections 8 and 12 still apply. Never load `godot-language-config.md`.
 
 **In this file:** W1 An existing web project · W2 Node, the starter and the versions · W3 The
 values to write · W4 The reference docs · W5 The scaffold · W6 Build, test and look ·
-W7 No engine specialist agent
+W7 Engine specialist agent
 
 Web is a toolchain, not one engine (`docs/engine-reference/web/VERSION.md`): Vite,
 TypeScript, Vitest and Playwright, with plain Canvas 2D and Web Audio by default.
@@ -135,6 +135,21 @@ of `.claude/engines/web/scaffold/package.json`. The other pins are in the same
 file and in `VERSION.md`'s table, which must match it. A starter's library is
 pinned in `.claude/engines/web/starters/<starter>/package.json`.
 
+**Phaser only: the docs MCP.** When the starter is `phaser`, the Phaser docs
+server is wired into the project's `.mcp.json`. Merge, never overwrite: read the
+existing `.mcp.json` if there is one, add `mcpServers.phaser-docs` and keep every
+other entry; skip it if `phaser-docs` is already there. Ask first, in the same
+"May I write" step as the other files:
+
+```json
+{ "mcpServers": { "phaser-docs": { "type": "http", "url": "https://phaser.io/oss/docs/mcp" } } }
+```
+
+CLI equivalent: `claude mcp add --transport http --scope project phaser-docs https://phaser.io/oss/docs/mcp`.
+Say that Claude Code asks for approval of a project-scoped server on the next
+start. Declined: go on, and say the specialist falls back to `phaser.io/llms.txt`.
+Any other starter writes no `.mcp.json`.
+
 ## W3. The values to write (Sections 4, 5 and 5.5)
 
 Read every version below from the scaffold's `package.json`; the numbers shown
@@ -157,7 +172,7 @@ example `Web (Vite 8.3.4, TypeScript 7.0.2, Phaser 4.2.1)`.
 these naming defaults: classes, types and interfaces PascalCase (`GameHook`);
 variables and functions camelCase (`newState()`); module-level constants
 SCREAMING_SNAKE (`STEP`); files kebab-case (`rules.ts`); event handlers
-`on<Event>`. No specialist rows (W7).
+`on<Event>`. No specialist rows (W7), except with the Phaser starter (W3's block).
 
 **`project.yaml`** (Section 5.5), the four blocks:
 
@@ -190,6 +205,10 @@ commands:
   smoke: "npm run smoke"
 ```
 
+- With the `phaser` starter the block is `code: "phaser-specialist"`,
+  `ui: "phaser-specialist"`, `shader: "lead-programmer"`; the other starters keep
+  `lead-programmer` for all three. The agent is picked when `rendering` starts
+  with `Phaser`, or `package.json` has a `phaser` dependency.
 - `Web` with the capital: the check is case-sensitive, and `web` reads as unset.
 - No `engine.code_root`: `src` comes from the engine table
   (`.claude/engines/engines.tsv`), and so do the four commands.
@@ -204,7 +223,9 @@ commands:
 
 The knowledge gap is **HIGH**: every pinned version is newer than the model's
 training (`VERSION.md`, "Post-Cutoff Version Timeline"). The reference ships
-complete in `docs/engine-reference/web/`: no web search, nothing to write.
+complete in `docs/engine-reference/web/`: no web search, nothing to write. With
+the Phaser starter, `phaser-specialist` may also check APIs with the
+`phaser-docs` MCP.
 Compare its pinned table with the scaffold's `package.json`, and with the
 starter's when there is one; when they differ, stop and name each package that
 differs. Do not edit `VERSION.md`: its
@@ -247,8 +268,9 @@ After `npm ci`, run each and report its command, exit code and result:
 
 `/test-setup` then adds the CI workflow and the tests README.
 
-## W7. No engine specialist agent (Section 9)
+## W7. Engine specialist agent (Section 9)
 
-Web has no engine specialist agent: skip Section 9 and say so in one line.
-Engine work and API checks go to `lead-programmer` against
-`docs/engine-reference/web/`.
+Skip Section 9 and say so in one line. Web has `phaser-specialist` for the
+Phaser starter (its Version Awareness section ships in the agent file); every
+other Web project has none, and engine work and API checks go to
+`lead-programmer` against `docs/engine-reference/web/`.
