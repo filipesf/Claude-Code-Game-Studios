@@ -182,8 +182,10 @@ bash .claude/scripts/one-shot-grow.sh record <name>
 ```
 
 It writes `engine.name: Web` and `engine.version` into `project.yaml` only when the engine was
-unset (`engine written`); a set `Web` stays (`engine kept`). Nothing else in `project.yaml`
-changes. `claude_md written` points CLAUDE.md's engine reference import at
+unset (`engine written`); a set `Web` stays (`engine kept`). It also writes `modes.rigor: "minimal"`
+when none is set (`rigor written`; a value already there stays, `rigor kept`), so the grown game
+stays light instead of resolving the default `standard`; `/project-settings` raises it. Nothing
+else in `project.yaml` changes. `claude_md written` points CLAUDE.md's engine reference import at
 `docs/engine-reference/web/VERSION.md` and fills its Technology Stack lines that were still
 placeholders, as `/setup-engine` does, so no session loads another engine's reference. Then:
 

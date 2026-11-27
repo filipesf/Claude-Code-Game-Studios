@@ -99,8 +99,8 @@ Name the immediate next step only. The full path waits for Phase 6, after the ri
 
 - **A, make me a game:** ask nothing more. `/prototype` asks the quick questions and shows a card
   of what it will build before it builds anything. Skip Phases 4 to 6: that card is this route's
-  assumptions card, and this route writes no setting (a rigor left unset reads as `minimal`). Go
-  to Phase 7 with `/prototype`.
+  assumptions card, and this route writes no setting itself (a rigor left unset reads as `standard`; growing the game
+  writes `modes.rigor: minimal`, and `/project-settings` raises it). Go to Phase 7 with `/prototype`.
 - **B, an idea or none yet:** ask in plain text: "What's the idea, in a few words? A theme,
   feeling or genre is enough, or say none." None: `/brainstorm open`, which explores freely. A
   hint: `/brainstorm [their words]`, taken as it is. A hint, with no engine set: ask "How would

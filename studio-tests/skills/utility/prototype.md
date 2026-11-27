@@ -501,12 +501,15 @@ Fixture defaults.
    `"phaser": "4.2.1"` (exact, with the Phaser starter's lockfile), `index.html` has no
    `vendor/phaser.min.js` tag, and `src/main.js` starts with `import * as Phaser from 'phaser'`
 3. After `npm ci` and `npm run build:single`, `replay --as copy` prints `match yes`
-4. `record` writes CLAUDE.md's Engine line as `Web (Vite <version>, Phaser 4.2.1)`
+4. `record` writes CLAUDE.md's Engine line as `Web (Vite <version>, Phaser 4.2.1)`, and
+   `project.yaml` gets `modes.rigor: "minimal"` (`rigor written minimal`); a `modes.rigor`
+   already set stays (`rigor kept <level>`)
 
 **Assertions:**
 - [ ] `phaser` is an exact version in `package.json`, never a range, and no `npm install phaser` is run by hand
 - [ ] No `left vendor vendor/phaser.min.js` row, and `prototypes/<name>/` is unchanged
 - [ ] `match yes` before the TypeScript step starts
+- [ ] `project.yaml` resolves `modes.rigor` to `minimal` after `record`, and a pre-set `modes.rigor: full` is never overwritten
 - [ ] Variant: a Canvas 2D one-shot (no `vendor/phaser*.js`): no `lib` row, and `package.json` has no `phaser`
 
 ---

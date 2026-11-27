@@ -31,7 +31,8 @@
 #            meant)
 #   record   project.yaml's engine.name Web and engine.version (Vite's, from package.json),
 #            written only when engine.name is unset; a set Web is left as it is. On Web, CLAUDE.md's
-#            engine reference import and Technology Stack placeholders too, as /setup-engine does
+#            engine reference import and Technology Stack placeholders too, as /setup-engine does.
+#            On Web, modes.rigor "minimal" too, only when none is set (a grown one-shot stays light)
 #   --hookless   a game without the starter's hook (brought in by the door): the runs step its own loop
 #                (one-shot-run.sh --hookless); a later replay uses the reference's choice
 #   --stop STEP  where the run stops (60 a second), default 3600 (a minute of play); the frames of its last two
@@ -76,6 +77,7 @@
 #          errors <n>                                 crash, error and uncaught rows in the run
 #          not_assessed <why>                         nothing was played
 #  record: engine written|kept|set <name> [<version>]   set: another engine; nothing is written
+#          rigor written|kept <level>                 on Web: modes.rigor minimal, only when unset
 #          claude_md written|kept|not_written <why>   on Web: CLAUDE.md's engine import and stack
 #  accept: accepted <rows file> <png>                 not_assessed <why> (exit 4): no story run
 #
@@ -433,7 +435,7 @@ record() {
   ver=$(tr -d '\r' < package.json 2>/dev/null | sed -n 's/^[[:blank:]]*"vite":[[:blank:]]*"\([^"]*\)".*/\1/p' | head -1)
   lib=$(tr -d '\r' < package.json 2>/dev/null | sed -n 's/^[[:blank:]]*"phaser":[[:blank:]]*"\([^"]*\)".*/\1/p' | head -1)
   if [ -n "$eng" ]; then
-    if [ "$eng" = Web ]; then printf 'engine\tkept\tWeb\n'; claude_md "$ver" "$lib"; else printf 'engine\tset\t%s\n' "$eng"; fi
+    if [ "$eng" = Web ]; then printf 'engine\tkept\tWeb\n'; claude_md "$ver" "$lib"; rigor; else printf 'engine\tset\t%s\n' "$eng"; fi
     return 0
   fi
   [ -f project.yaml ] || { printf 'engine\tnot_written\tno project.yaml\n'; return 0; }
@@ -451,6 +453,25 @@ record() {
   mv project.yaml.grow project.yaml || exit 1
   printf 'engine\twritten\tWeb\t%s\n' "${ver:--}"
   claude_md "$ver" "$lib"
+  rigor
+}
+
+# A grown one-shot stays light: modes.rigor "minimal", written only when project.yaml has none
+# (the terminal default is standard, which takes /next-step's phase ladder and /gate-check's
+# concept-doc demand). A value already there, the person's included, is never touched.
+rigor() {
+  [ -f project.yaml ] || return 0
+  local cur
+  cur=$(yget modes.rigor project.yaml | tr -d '\r')
+  if [ -n "$cur" ]; then printf 'rigor\tkept\t%s\n' "$cur"; return 0; fi
+  tr -d '\r' < project.yaml | awk '
+    /^modes:[ \t]*(#.*)?$/ { found = 1; inb = 1; print; print "  rigor: \"minimal\""; next }
+    inb && /^[^ \t#]/ { inb = 0 }
+    inb && /^  rigor:/ { next }
+    { print }
+    END { if (!found) { print ""; print "modes:"; print "  rigor: \"minimal\"" } }' > project.yaml.grow || { rm -f project.yaml.grow; exit 1; }
+  mv project.yaml.grow project.yaml || exit 1
+  printf 'rigor\twritten\tminimal\n'
 }
 
 # CLAUDE.md on a Web project, as /setup-engine writes it: the ENGINE-REFERENCE-IMPORT line points
