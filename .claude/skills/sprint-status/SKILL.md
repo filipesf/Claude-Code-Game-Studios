@@ -22,8 +22,8 @@ concise snapshot in under 30 lines. For detailed sprint management, use
 files, and makes at most one concrete recommendation.
 
 **`story_granularity`** — it sets the
-grain of the burn-down read: **feature-sized** chunks at `coarse` (the default, via `rigor: minimal`), **task-sized**
-at `balanced` (`rigor: standard`), **AC-sized** at `fine`.
+grain of the burn-down read: **feature-sized** chunks at `coarse` (`rigor: minimal`), **task-sized**
+at `balanced` (the default, via `rigor: standard`), **AC-sized** at `fine`.
 
 ---
 

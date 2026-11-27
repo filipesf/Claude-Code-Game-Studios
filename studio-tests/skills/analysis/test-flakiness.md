@@ -54,7 +54,7 @@ Fixture defaults.
 ### Case 1: Happy Path — High flakiness from JUnit history, quarantined on approval
 
 **Fixture:**
-- `project.yaml`: `engine.name: godot`; `modes.automation` unset (collaborative)
+- `project.yaml`: `engine.name: godot`; `modes.automation: collaborative`
 - `test-results/` holds 6 gdUnit4 JUnit XML files from 6 runs of the same commit
 - `test_loot_drop_rolls_rare_item` fails in 2 of the 6 runs (33%); the other 40 tests pass in all 6
 - `tests/unit/loot/loot_drop_test.gd` calls `randf()` with no seed

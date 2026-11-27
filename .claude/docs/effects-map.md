@@ -329,7 +329,7 @@ behavior: strict project defaults for CI, looser developer overrides for local w
 
 **Controls:** How many specialist and director agents are spawned during skill execution  
 **Values:** `full` | `lean` | `solo`  
-**Default:** *none* — supplied by `modes.rigor` (`minimal`, the default, yields `solo`; `standard` yields `lean`; `full` yields `full`)  
+**Default:** *none* — supplied by `modes.rigor` (`minimal` yields `solo`; `standard`, the default, yields `lean`; `full` yields `full`)  
 **Set by:** `/project-settings`, or `migrate-v1-config.sh` (which `/adopt` runs) when it carries over a v1.0 `production/review-mode.txt`. `/start` and `/adopt` never write it themselves — unset, it follows `modes.rigor`  
 **Read by:** See skill table below
 
@@ -338,7 +338,7 @@ behavior: strict project defaults for CI, looser developer overrides for local w
 > **design-review follows the standard chain.** `modes.review_mode` controls
 > design-review depth, its inline flag is `--review` for consistency with every
 > other review-mode-aware skill, and with nothing set it follows `modes.rigor` like
-> them: `solo` at `minimal` (the default), `lean` at `standard`.
+> them: `solo` at `minimal`, `lean` at `standard` (the default).
 
 > **Hotfix / day-one-patch exception:** These skills are emergency or release-critical
 > pipelines. They are never gated by `review_mode` — all agents always run.
@@ -362,8 +362,8 @@ behavior: strict project defaults for CI, looser developer overrides for local w
 | Value | Intent |
 |-------|--------|
 | `full` | All director and specialist gates active. Best for teams, learning, or anyone who wants thorough AI feedback on every decision. |
-| `lean` | Phase gates only — per-skill director sign-offs skipped. The `rigor: standard` value. Balances quality with token cost. |
-| `solo` | No gates, no director spawns (a pipeline's own review, such as `/team-narrative`'s ND-CONSISTENCY, still runs). Fastest. For confident solo iteration. The default, from `rigor: minimal`. |
+| `lean` | Phase gates only — per-skill director sign-offs skipped. The default, from `rigor: standard`. Balances quality with token cost. |
+| `solo` | No gates, no director spawns (a pipeline's own review, such as `/team-narrative`'s ND-CONSISTENCY, still runs). Fastest. For confident solo iteration. The `rigor: minimal` value. |
 
 ---
 
@@ -457,13 +457,13 @@ pipeline's own review steps run in every mode.
 **Controls:** How much process the project carries overall — the single question
 `/start` asks that sets the six knobs below
 **Values:** `minimal` | `standard` | `full`
-**Default:** `minimal` — see the rationale block above `_yaml_helper_defaults`
-in `.claude/hooks/yaml-helper.sh`. Short version: the heavier tier costs more to
-reach working code without producing a better result.
+**Default:** `standard` — see the rationale block above `_yaml_helper_defaults`
+in `.claude/hooks/yaml-helper.sh`. Short version: this fork starts an unconfigured
+project on the middle tier; `minimal` is one answer away.
 **Set by:** `/start` (Phase 4: inferred from the user's description, shown, saved on a yes), `/project-settings`
 **Read by:** nothing directly — it is read *through* the six knobs it supplies
 
-**Priority chain:** `modes.rigor` in `project.yaml` → hardcoded default `minimal`
+**Priority chain:** `modes.rigor` in `project.yaml` → hardcoded default `standard`
 (**locked** — not overridable from `project.local.yaml`, like the four *on-disk*
 knobs it fronts — `modes.workflow`, `docs.density`, `qa.level`,
 `modes.story_granularity` — because those five change what artifacts exist on
@@ -476,8 +476,8 @@ disk. The two personal-experience knobs it also fronts, `modes.review_mode` and
 
 | `modes.rigor` | `modes.workflow` | `docs.density` | `qa.level` | `modes.story_granularity` | `modes.review_mode` | `team.size` |
 |---|---|---|---|---|---|---|
-| `minimal` *(default)* | `minimal` | `terse` | `minimal` | `coarse` | `solo` | `individual` |
-| `standard` | `standard` | `balanced` | `standard` | `balanced` | `lean` | `individual` |
+| `minimal` | `minimal` | `terse` | `minimal` | `coarse` | `solo` | `individual` |
+| `standard` *(default)* | `standard` | `balanced` | `standard` | `balanced` | `lean` | `individual` |
 | `full` | `full` | `thorough` | `full` | `fine` | `full` | `studio` |
 
 ### It fronts, it does not replace
@@ -528,7 +528,7 @@ user just chose.
 the tradeoff between token/time cost of documentation and speed of reaching
 working code  
 **Values:** `full` | `standard` | `minimal`  
-**Default:** *none* — supplied by `modes.rigor` (`minimal`, the default, yields `minimal`; `standard` yields `standard`; `full` yields `full`)  
+**Default:** *none* — supplied by `modes.rigor` (`minimal` yields `minimal`; `standard`, the default, yields `standard`; `full` yields `full`)  
 **Set by:** `/start` (via `modes.rigor`), `/project-settings`  
 **Read by:** See skill tables below
 
@@ -561,8 +561,8 @@ working code
 | Value | Token/time cost | Required before code | Best for |
 |-------|----------------|---------------------|----------|
 | `full` | High | All 8 GDD sections per system, full architecture, all ADRs, art bible, UX specs per screen | Projects where design correctness matters more than speed — teams, commercial titles, learning the full pipeline |
-| `standard` | Balanced | 5 GDD sections per system, one architecture doc, critical ADRs, game concept, systems index | Projects that have outgrown a brief — several interacting systems, or a design someone else has to implement |
-| `minimal` | Low | One-page `design/game-brief.md` + engine choice (build order in the brief = the plan; no separate sprint plan) | **Default.** Get to code fast — small scope, jam projects, or the design already in your head. Raise it when the project grows |
+| `standard` | Balanced | 5 GDD sections per system, one architecture doc, critical ADRs, game concept, systems index | **Default.** Projects that have outgrown a brief — several interacting systems, or a design someone else has to implement |
+| `minimal` | Low | One-page `design/game-brief.md` + engine choice (build order in the brief = the plan; no separate sprint plan) | Get to code fast — small scope, jam projects, or the design already in your head. Raise it when the project grows |
 
 **standard required GDD sections:** Overview, Detailed Rules, Edge Cases, Dependencies,
 Acceptance Criteria.
@@ -775,7 +775,7 @@ workflow_overrides:
 **Controls:** Whether skills ask for decisions and approval before acting, or
 recommend and proceed — the tradeoff between user control and speed  
 **Values:** `collaborative` | `guided` | `autonomous`  
-**Default:** `collaborative`  
+**Default:** `guided`  
 **Set by:** `/start`, `/project-settings`  
 **Read by:** All 69 skills that use `AskUserQuestion` or write files
 
@@ -996,7 +996,7 @@ The list is a YAML list of these strings. Skills check whether the current decis
 
 **Controls:** How big each story is and how many stories per epic/sprint
 **Values:** `coarse` | `balanced` | `fine`
-**Default:** *none* — supplied by `modes.rigor` (`minimal`, the default, yields `coarse`; `standard` yields `balanced`; `full` yields `fine`)
+**Default:** *none* — supplied by `modes.rigor` (`minimal` yields `coarse`; `standard`, the default, yields `balanced`; `full` yields `fine`)
 **Set by:** `/start` (via `modes.rigor`), `/project-settings`
 **Read by:** `/create-stories`, `/sprint-plan`, `/sprint-status`, `/story-readiness`
 
@@ -1008,8 +1008,8 @@ The list is a YAML list of these strings. Skills check whether the current decis
 
 | Value | Story shape | Stories per sprint | Best for |
 |-------|-------------|-------------------|----------|
-| `coarse` | 1 story = 1 feature. 3–5 days work each. 5–10 ACs per story. The default, from `rigor: minimal`. | 2–4 | Solo devs, prototyping, "I know what I'm building" |
-| `balanced` | 1 story = 1 task. 1–2 days work each. 2–4 ACs per story. The `rigor: standard` value. | 6–10 | Most projects |
+| `coarse` | 1 story = 1 feature. 3–5 days work each. 5–10 ACs per story. The `rigor: minimal` value. | 2–4 | Solo devs, prototyping, "I know what I'm building" |
+| `balanced` | 1 story = 1 task. 1–2 days work each. 2–4 ACs per story. The default, from `rigor: standard`. | 6–10 | Most projects |
 | `fine` | 1 story = 1 AC. Hours of work each. Easy code review. Frequent /story-done. | 15–25 | Teams, learning, anything needing fine handoffs |
 
 ---
@@ -1028,7 +1028,7 @@ The list is a YAML list of these strings. Skills check whether the current decis
 
 **Controls:** How deep each section in authored docs goes — independent of which sections are required
 **Values:** `terse` | `balanced` | `thorough`
-**Default:** *none* — supplied by `modes.rigor` (`minimal`, the default, yields `terse`; `standard` yields `balanced`; `full` yields `thorough`)
+**Default:** *none* — supplied by `modes.rigor` (`minimal` yields `terse`; `standard`, the default, yields `balanced`; `full` yields `thorough`)
 **Set by:** `/start` (via `modes.rigor`), `/project-settings`
 **Read by:** `/design-system`, `/art-bible`, `/create-architecture`, `/ux-design`, `/map-systems`, `/brainstorm`
 
@@ -1048,8 +1048,8 @@ The list is a YAML list of these strings. Skills check whether the current decis
 
 | Value | Per-section output style |
 |-------|--------------------------|
-| `terse` | Bullet points. 2–5 lines per section. Skip rationale and narrative framing. Skip preambles like "In this game..." Just facts needed to implement. The default, from `rigor: minimal`. |
-| `balanced` | Paragraphs with light rationale. Examples where helpful. The `rigor: standard` value. |
+| `terse` | Bullet points. 2–5 lines per section. Skip rationale and narrative framing. Skip preambles like "In this game..." Just facts needed to implement. The `rigor: minimal` value. |
+| `balanced` | Paragraphs with light rationale. Examples where helpful. The default, from `rigor: standard`. |
 | `thorough` | Full prose. Rationale for every decision. Examples, alternatives considered, design history. |
 
 ---
@@ -1058,8 +1058,8 @@ The list is a YAML list of these strings. Skills check whether the current decis
 
 |  | docs.density: terse | balanced | thorough |
 |---|---|---|---|
-| **workflow: minimal** | Game brief in bullets *(default)* | Game brief in prose | Game brief + rationale |
-| **workflow: standard** | 5 sections, bullets | 5 sections, paragraphs | 5 sections + examples |
+| **workflow: minimal** | Game brief in bullets | Game brief in prose | Game brief + rationale |
+| **workflow: standard** | 5 sections, bullets | 5 sections, paragraphs *(default)* | 5 sections + examples |
 | **workflow: full** | 8 sections, bullets *(comprehensive but compact)* | 8 sections, paragraphs *(current full)* | 8 sections + rationale + examples |
 
 ---
@@ -1172,7 +1172,7 @@ closing, or produces a warning and lets work continue — per test type
 
 **Controls:** What test evidence is required to mark stories Done
 **Values:** `minimal` | `standard` | `full`
-**Default:** *none* — supplied by `modes.rigor` (`minimal`, the default, yields `minimal`; `standard` yields `standard`; `full` yields `full`)
+**Default:** *none* — supplied by `modes.rigor` (`minimal` yields `minimal`; `standard`, the default, yields `standard`; `full` yields `full`)
 **Set by:** `/start` (via `modes.rigor`), `/project-settings`
 **Read by:** `/story-done`, `/story-readiness`, `/dev-story`, `/smoke-check`, `/gate-check`, `/qa-plan`, `/regression-suite`, `/team-qa`, `/test-evidence-review`, `/create-stories`, `/retrospective`, `/test-setup`
 
@@ -1292,7 +1292,7 @@ closing, or produces a warning and lets work continue — per test type
 
 > **`individual` at `minimal`/`standard`, `studio` at `full`.** Claude Code Game Studios' audience is
 > overwhelmingly solo indie developers, so the two lighter rigor tiers resolve
-> `team.size` to `individual` — a `minimal` (default) or `standard` project gets one active agent
+> `team.size` to `individual` — a `minimal` or `standard` (default) project gets one active agent
 > per role, not 15 (directors and leads included). Only `rigor: full` opts into the
 > full `studio` roster; a smaller team on a big project sets `team.size: small`
 > explicitly, which wins over the rigor-derived value.
@@ -1523,7 +1523,7 @@ must tell them apart)
 **Values:**
 - `sprint_length`: `1w` | `2w` | `3w` | `4w` | `none`
 - `milestone_length`: `4w` | `6w` | `8w` | `12w`
-**Defaults:** `sprint_length: 2w`, `milestone_length: 8w`
+**Defaults:** `sprint_length: 1w`, `milestone_length: 4w`
 **Set by:** `/project-settings`
 **Read by:** nothing yet (intended readers: `/sprint-plan`, `/milestone-review`, `/sprint-status`, future velocity tracking)
 
@@ -2469,7 +2469,7 @@ project:
 modes:
   review_mode: lean          # full | lean | solo
   workflow: standard         # minimal | standard | full
-  automation: collaborative  # collaborative | guided | autonomous
+  automation: guided         # collaborative | guided | autonomous
   automation_always_ask:     # decision categories that always prompt regardless of mode
     - scope_changes
     - file_deletions
@@ -2541,8 +2541,8 @@ accessibility:
   target: none               # none | standard | aaa
 
 cadence:
-  sprint_length: "2w"        # 1w | 2w | 3w | 4w | none
-  milestone_length: "8w"     # 4w | 6w | 8w | 12w
+  sprint_length: "1w"        # 1w | 2w | 3w | 4w | none
+  milestone_length: "4w"     # 4w | 6w | 8w | 12w
 
 performance:
   target_framerate: 60

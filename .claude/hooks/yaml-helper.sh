@@ -1214,27 +1214,30 @@ EOF
 # are personal-experience knobs, not on-disk artifacts): that source sits ABOVE
 # the expansion, so a local value wins over the rigor level.
 #
-# --- WHY modes.rigor DEFAULTS TO `minimal` -----------------------------------
+# --- WHY modes.rigor DEFAULTS TO `standard` ----------------------------------
 #
-# The heavier tier costs more to reach working code without producing a better
-# result, and gives nothing back when a new contributor picks the project up. A
-# default that costs more and does not repay is the wrong default, and it is
-# what every user who never opens /project-settings would receive.
+# This fork's choice: an unconfigured project gets the middle tier -- GDDs at
+# the 5 standard sections, critical ADRs, Logic + Integration test evidence,
+# balanced docs and stories, and `lean` review (directors at phase gates only).
+# Upstream defaults to `minimal`; `rigor: minimal` stays one /start answer or
+# one `/project-settings` call away, and `/start` still infers it from jam /
+# prototype / first-game wording.
 #
-# Raising rigor is one question in /start and one `/project-settings` call, and
-# settings-guidance.md's upward triggers ("system-GDD count crosses ~9",
-# "gate-check PASS into Production while rigor is minimal") are written to fire
-# from exactly this starting state. The cost of under-running is one prompt.
+# modes.automation defaults to `guided` for the same reason: /start already
+# recommends it, so the unset value now matches the recommended answer.
 #
-# ORDER MATTERS: this default is only safe while /gate-check keeps its floors.
-# `rigor: minimal` expands to `workflow: minimal` + `qa.level: minimal`, which
-# together would leave the Production->Polish gate with ZERO required artifacts
-# -- a vacuous PASS -- without the smoke-report floor and the "nothing required
-# -> NOT ASSESSED, never PASS" rule. Do not change this default without
-# re-checking that each /gate-check gate still requires something.
+# ORDER MATTERS: a default is only safe while /gate-check keeps its floors.
+# Re-checked for `standard`: every gate file keeps required artifacts at this
+# tier (game-concept.md; MVP GDDs at 5 sections; engine + critical ADRs; epics
+# + sprint plan; smoke + no open S1), so no gate can PASS vacuously. The
+# `rigor: minimal` case -- `workflow: minimal` + `qa.level: minimal`, which
+# would leave Production->Polish with ZERO required artifacts -- still depends
+# on the smoke-report floor and the "nothing required -> NOT ASSESSED, never
+# PASS" rule. Do not change this default without re-checking that each
+# /gate-check gate still requires something.
 _yaml_helper_defaults="\
-modes.automation::collaborative
-modes.rigor::minimal
+modes.automation::guided
+modes.rigor::standard
 performance.enforce::warn"
 
 # Rigor expansion — one asked-at-/start knob that supplies four.
@@ -1928,7 +1931,7 @@ EOF
   #      "use as-is", while the notes line simultaneously claimed it had been
   #      "ignored, chain continued". resolve_setting falls invalid values
   #      through to the default, which is what every other knob already did --
-  #      `review_mode: nonsense` resolves to the rigor value, `solo (rigor:minimal)`
+  #      `review_mode: nonsense` resolves to the rigor value, `lean (rigor:standard)`
   #      by default.
   #   2. No provenance. Every other line names its source; this one printed a
   #      bare value with a `${pe:+}` suffix that expands to nothing -- a

@@ -137,7 +137,7 @@ Fixture defaults.
 **Fixture:**
 - 2 Approved GDDs, architecture, ADRs, TR registry and control manifest as in Case 1
 - `project.yaml`: `modes.workflow: full`, `modes.review_mode: full` — the workflow
-  is pinned because an unset one resolves to `minimal`, where the skill reads the
+  is pinned to keep the case off `minimal`, where the skill reads the
   brief instead of the GDDs and the gate never comes into play
 - PR-EPIC returns REALISTIC
 

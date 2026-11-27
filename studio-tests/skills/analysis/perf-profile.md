@@ -61,7 +61,7 @@ Fixture defaults.
 - `project.yaml`: `engine.name: godot`, `performance.target_framerate: 60`,
   `performance.frame_budget_ms: 16.6`, `performance.draw_call_limit: 200`,
   `performance.memory_ceiling_mb: 2048`; `performance.enforce` unset (resolves
-  to `warn`); `modes.automation` unset (collaborative)
+  to `warn`); `modes.automation: collaborative`
 - No config key, design doc or `CLAUDE.md` section states a load-time target
 - `src/gameplay/combat/enemy_manager.gd` has a `_process()` that loops over every
   enemy and, inside that loop, over every active projectile, and casts a ray per
@@ -146,7 +146,7 @@ Fixture defaults.
 - `project.yaml`: `engine.name: godot`, `performance.enforce: warn`, `performance.draw_call_limit: 200`, the other three budgets set
 - `project.local.yaml`: `performance.enforce: block`, so the resolved block at the top of the skill shows `block`
 - `src/levels/forest/forest_builder.gd` instantiates 600 individual foliage `MeshInstance3D` nodes, each with its own material and no instancing
-- `modes.automation` unset (collaborative)
+- `modes.automation: collaborative`
 
 **Input:** `/perf-profile forest`
 
@@ -168,7 +168,7 @@ Fixture defaults.
 ### Case 5: Enforcement Level `off` in Full Review Mode — Informational only, no gates
 
 **Fixture:**
-- `project.yaml`: `engine.name: godot`, `modes.review_mode: full`, `modes.workflow: standard` (pinned: unset resolves to `minimal`, which has no sprints, so Phase 6 would name the brief's build order instead of `/sprint-plan update`), `performance.enforce: off`, all four budgets set
+- `project.yaml`: `engine.name: godot`, `modes.review_mode: full`, `modes.workflow: standard` (pinned to keep the case off `minimal`, which has no sprints, so Phase 6 would name the brief's build order instead of `/sprint-plan update`), `performance.enforce: off`, all four budgets set
 - `src/` contains a `_process()` whose estimated frame cost exceeds `performance.frame_budget_ms`
 
 **Input:** `/perf-profile full`

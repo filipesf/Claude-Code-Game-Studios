@@ -201,8 +201,8 @@ Fixture defaults.
 ### Case 6: Default Tier — a single system becomes a one-page brief
 
 **Fixture:**
-- `project.yaml` sets no `modes.rigor` and no `modes.workflow`, so the resolved
-  tier is `minimal` — the default; no `system_overrides`
+- `project.yaml` sets `modes.rigor: minimal` and no `modes.workflow`, so the resolved
+  tier is `minimal`; no `system_overrides`
 - Same source as Case 1 (`src/gameplay/health_system.gd`)
 - The user answers every `UNCLEAR INTENT AREAS` question and approves the write
 

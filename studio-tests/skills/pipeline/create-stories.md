@@ -243,8 +243,8 @@ Fixture defaults.
 ### Case 6: Minimal tier — epic synthesized from the brief, then a return visit
 
 **Fixture:**
-- `project.yaml`: `engine.name: Godot`, `engine.version: "4.6"`, and no `modes`
-  keys — `modes.rigor` defaults to `minimal`, so `workflow`, `qa.level` and the
+- `project.yaml`: `engine.name: Godot`, `engine.version: "4.6"`, and
+  `modes.rigor: minimal`, so `workflow`, `qa.level` and the
   review mode resolve to `minimal` / `minimal` / `solo`
 - `design/game-brief.md` with working title "Lantern Keeper", a Goal & fail state,
   3 Features items (the first `[x]`, built by the one-shot; the other two `[ ]`)

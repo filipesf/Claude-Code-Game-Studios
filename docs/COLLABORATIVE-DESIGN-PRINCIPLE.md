@@ -41,7 +41,7 @@ Users:
 
 ## 🔄 Collaborative Workflow Pattern
 
-> **At `rigor: minimal` (the default), the design record is the one-page
+> **At `rigor: minimal`, the design record is the one-page
 > `design/game-brief.md`, not a set of GDDs.** `/brainstorm` writes it, and the
 > same question → options → decision → draft → approval protocol applies to it.
 > The GDD examples below show the `standard` and `full` tiers.

@@ -124,7 +124,7 @@ partial report** (retry scope here = fewer GDDs / single-system). Full procedure
 
 ## Collaborative Protocol
 
-**In `collaborative` mode (the default).** For `guided` and `autonomous` modes,
+**In `collaborative` mode.** For `guided` and `autonomous` modes,
 see `.claude/docs/automation-modes.md`. In `autonomous` mode the
 PASS/CONCERNS/FAIL verdict is still printed and logged — only the closing
 handoff widget is skipped.

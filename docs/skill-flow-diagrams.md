@@ -5,16 +5,16 @@ These show what runs before and after each skill, and what artifacts flow betwee
 
 ---
 
-## Default Path: Rigor Minimal (Make a Game First)
+## Light Path: Rigor Minimal (Make a Game First)
 
-`modes.rigor: minimal` is the default. The main path starts with a playable game, not an
+`modes.rigor: minimal` is the light path (`standard` is the default). It starts with a playable game, not an
 engine. The one-page brief is the design record and its build order is the plan, so there
 is no epic planning, sprint or phase gate to run. Every skill below still runs at any tier;
 rigor changes what is required, not what is allowed. `/next-step` follows this route at
 `minimal`.
 
 ```
-MINIMAL PATH (modes.rigor: minimal — the default; no /gate-check, stage stays Concept)
+MINIMAL PATH (modes.rigor: minimal; no /gate-check, stage stays Concept)
   /prototype ("make me a game") ───────────────────────────────► design/game-brief.md (one page)
         │                                                          + prototypes/[name]/ (playable browser game)
         ▼

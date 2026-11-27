@@ -16,8 +16,8 @@ stops on it. At `minimal`, `design/game-brief.md` stands in for the GDD. It prod
 verdict. It is read-only — it never writes or edits a file. In `full` review
 mode it then runs the QL-STORY-READY gate (`qa-lead`).
 
-A fixture that sets neither `qa.level` nor `modes.rigor` resolves `qa.level:
-minimal` (the `rigor: minimal` default). There the evidence item auto-passes for
+The Fixture Defaults block's `modes.rigor: minimal` resolves `qa.level:
+minimal`. There the evidence item auto-passes for
 Logic, Integration and Config/Data stories — never for UI or Visual/Feel, whose
 retained screenshot is required at every `qa.level` (Case 6).
 

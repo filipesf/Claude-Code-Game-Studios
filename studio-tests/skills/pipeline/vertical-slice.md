@@ -80,8 +80,7 @@ Fixture defaults.
 
 **Fixture:**
 - `project.yaml`: `engine.name: Godot`, `engine.language: GDScript`,
-  `modes.review_mode: solo`, `modes.workflow: standard` (pinned: unset resolves
-  to minimal, which routes PROCEED to `/create-stories` and `/dev-story` instead
+  `modes.review_mode: solo`, `modes.workflow: standard` (pinned to keep the case off `minimal`, which routes PROCEED to `/create-stories` and `/dev-story` instead
   of the step 7 list)
 - `design/gdd/game-concept.md` (core fantasy, pillars), `design/gdd/systems-index.md`,
   `docs/architecture/architecture.md` and `docs/architecture/control-manifest.md`

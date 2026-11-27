@@ -146,8 +146,8 @@ After presenting the report, offer concrete follow-up:
   the baseline document, or point the skill at where the work actually lives).
   Do not offer a re-run against the same inputs — it will produce the same
   non-answer.
-- **CONCERNS** → offer to identify the 2–3 additions with best cut ratio. Reference `/sprint-plan update` to formally re-scope (if the project has no sprint plan, as on the default minimal workflow, re-scope by editing the brief's build order).
-- **FAIL** → recommend escalating to producer. Reference `/sprint-plan update` for re-planning (if the project has no sprint plan, as on the default minimal workflow, edit the brief's build order) or `/estimate` to re-baseline timeline.
+- **CONCERNS** → offer to identify the 2–3 additions with best cut ratio. Reference `/sprint-plan update` to formally re-scope (if the project has no sprint plan, as on the `minimal` workflow, re-scope by editing the brief's build order).
+- **FAIL** → recommend escalating to producer. Reference `/sprint-plan update` for re-planning (if the project has no sprint plan, as on the `minimal` workflow, edit the brief's build order) or `/estimate` to re-baseline timeline.
 
 End every verdict except NOT ASSESSED with:
 > "Run `/scope-check [name]` again after cuts are made to verify the verdict improves."

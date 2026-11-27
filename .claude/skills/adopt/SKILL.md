@@ -41,7 +41,7 @@ wrong internal format.
 ---
 
 **Automation mode**: Resolve `modes.automation` (`project.local.yaml` →
-`project.yaml` → default `collaborative`). Every `AskUserQuestion` call follows `.claude/docs/automation-modes.md`
+`project.yaml` → default `guided`). Every `AskUserQuestion` call follows `.claude/docs/automation-modes.md`
 (collaborative asks always · guided major-only · autonomous logs and proceeds;
 `automation_always_ask` categories always prompt).
 
@@ -80,7 +80,7 @@ only the required docs/sections (optional sections are informational, not gaps);
 
 ## Collaborative Protocol
 
-**Applies in `collaborative` mode (the default).** For `guided` and
+**Applies in `collaborative` mode.** For `guided` and
 `autonomous` modes, see `.claude/docs/automation-modes.md` — the rules below
 describe what collaborative mode requires, not universal behavior.
 

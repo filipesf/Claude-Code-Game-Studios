@@ -32,8 +32,8 @@ Every `AskUserQuestion` call follows `.claude/docs/automation-modes.md`
 **`docs.density`** — it controls the *depth* of the ADR's prose sections, not
 which sections the skeleton emits (that is fixed). `modes.rigor` sets it
 alongside `workflow`; set `docs.density` explicitly to vary ADR verbosity alone:
-`terse` (the default, via `rigor: minimal`) = decision + alternatives as bullets, one line of rationale each;
-`balanced` = paragraph per section with light rationale (`rigor: standard`); `thorough` =
+`terse` (`rigor: minimal`) = decision + alternatives as bullets, one line of rationale each;
+`balanced` = paragraph per section with light rationale (the default, via `rigor: standard`); `thorough` =
 full prose with trade-offs and worked rationale in Decision, Alternatives, and
 Consequences. Apply it to the prose sections; the Engine Compatibility, ADR
 Dependencies, and GDD Requirements tables are structural and stay whole at every

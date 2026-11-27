@@ -169,14 +169,13 @@ which GDD sections are required, `docs.density`, `qa.level`,
 `story_granularity`, `review_mode` — how many director agents review your work,
 and `team.size`), so `/start` asks it once instead of six times:
 
-- **`minimal`** (default) — the light path. No GDDs required, terse docs, minimal QA evidence, solo review. `/prototype` (questions, a brief, a first build) → play and change it → grow it on PROCEED → one feature a sitting: name it, and it is built, checked and committed. Stories (`/create-stories` → `/dev-story` ↔ `/story-done`) only when you ask.
-- **`standard`** — 5 required GDD sections, balanced doc depth, standard QA evidence, lean review.
+- **`minimal`** — the light path. No GDDs required, terse docs, minimal QA evidence, solo review. `/prototype` (questions, a brief, a first build) → play and change it → grow it on PROCEED → one feature a sitting: name it, and it is built, checked and committed. Stories (`/create-stories` → `/dev-story` ↔ `/story-done`) only when you ask.
+- **`standard`** (default) — 5 required GDD sections, balanced doc depth, standard QA evidence, lean review.
 - **`full`** — all 8 GDD sections, thorough docs, full QA evidence on every story type, full director review.
 
-`minimal` is the default because the heavier tier costs more to reach working
-code without producing a better result, and gives nothing back when someone new
-picks the project up. Raise it in one `/project-settings` call when your project grows
-— `/next-step` and `/gate-check` will suggest it when they see the signs.
+`standard` is this fork's default (upstream defaults to `minimal`). Lower it
+to `minimal` in one `/project-settings` call for a jam or a prototype, or raise
+it to `full` when the project grows.
 
 Two escape hatches keep one setting from being a blunt instrument.
 **`system_overrides`** holds a single system to a higher standard than the rest
@@ -431,8 +430,8 @@ heaviest:
 
 All of them produced a running, tested game. Two blind reviewers and a human
 playtest then ranked the `standard` build **last** — the extra 29 documents
-bought traceability, not a better game. That is why the light path is the
-default.
+bought traceability, not a better game. Upstream defaults to the light path
+for that reason; this fork defaults to `standard`.
 
 ### It runs the game and looks at it
 

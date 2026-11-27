@@ -32,7 +32,7 @@ mode-aware AskUserQuestion pattern below at each gated site.
 Resolve automation mode (once, store for the run):
 1. Read `modes.automation` from `project.local.yaml` (if present) → use that
 2. Else read `modes.automation` from `project.yaml` → use that value
-3. Else → default to `collaborative`
+3. Else → default to `guided`
 
 Pattern reference: `.claude/docs/automation-modes.md`.
 ```
@@ -51,11 +51,11 @@ the right rule.
 
 | Mode | Speed | Control | What changes |
 |------|-------|---------|--------------|
-| `collaborative` | Slowest | Full — every decision is the user's | Default. Q→O→D→Draft→Approval strictly followed. |
-| `guided` | Balanced | High — major decisions are the user's, minor ones proceed automatically | AI states recommendation and proceeds for minor decisions. AskUserQuestion reserved for major decisions. |
+| `collaborative` | Slowest | Full — every decision is the user's | Q→O→D→Draft→Approval strictly followed. |
+| `guided` | Balanced | High — major decisions are the user's, minor ones proceed automatically | Default. AI states recommendation and proceeds for minor decisions. AskUserQuestion reserved for major decisions. |
 | `autonomous` | Fastest | Low — AI decides, logs, and proceeds | No AskUserQuestion (except `automation_always_ask` categories). All decisions logged. |
 
-**Default**: `collaborative`. New projects start here.
+**Default**: `guided`. New projects start here.
 
 **Set by**: `/start`, `/project-settings`.
 

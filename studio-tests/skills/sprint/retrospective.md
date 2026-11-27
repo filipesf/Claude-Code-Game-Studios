@@ -203,7 +203,7 @@ Fixture defaults.
 ### Case 6: Minimal Workflow — Look back over the closed stories
 
 **Fixture:**
-- `project.yaml` sets neither `modes.rigor` nor `modes.workflow`, so the injected
+- `project.yaml` sets `modes.rigor: minimal` and no `modes.workflow`, so the injected
   block reads `workflow: minimal (rigor:minimal)`
 - `production/sprints/`, `production/milestones/` and
   `production/retrospectives/` do not exist

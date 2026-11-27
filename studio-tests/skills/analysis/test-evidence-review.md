@@ -63,7 +63,7 @@ Fixture defaults.
 ### Case 1: Happy Path — Single Logic story with a strong test
 
 **Fixture:**
-- `project.yaml`: `engine.name: godot`, so the unit-test root is `tests/unit/`; `modes.automation` unset (collaborative)
+- `project.yaml`: `engine.name: godot`, so the unit-test root is `tests/unit/`; `modes.automation: collaborative`
 - `production/epics/combat/story-001-damage-calc.md` (slug `damage-calc`): `## Test Evidence` gives Story Type Logic and the path `tests/unit/combat/damage-calc_test.gd`; `## Acceptance Criteria` includes "damage is never below 1" and "critical hits multiply damage by 2.0"
 - `tests/unit/combat/damage-calc_test.gd` opens with `# Story: production/epics/combat/story-001-damage-calc.md`, has 4 test functions with 3+ assertions each, named like `test_damage_calc_zero_armor_returns_base_damage` and `test_damage_calc_max_crit_doubles_damage`, and names the GDD's `damage_formula` in a comment
 
@@ -260,7 +260,7 @@ Fixture defaults.
 ### Case 9: `qa.level: minimal` — a Logic Story With No Test Is WAIVED; a UI Screenshot Is Not
 
 **Fixture:**
-- `project.yaml`: `engine.name: godot`, no `modes` block (so `qa.level: minimal` — tests are waived)
+- `project.yaml`: `engine.name: godot`, `modes.rigor: minimal` (so `qa.level: minimal` — tests are waived)
 - `production/epics/combat/` contains `story-005-knockback.md` (Logic, no test anywhere, as in Case 8) and `story-008-pause-menu.md` (UI, no retained image for it in `production/qa/evidence/`)
 
 **Input:** `/test-evidence-review combat`

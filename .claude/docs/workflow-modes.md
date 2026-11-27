@@ -40,7 +40,7 @@ Resolve the workflow tier (store the result; see scope note below):
 2. Else read `modes.workflow` from `project.yaml` → use that value
 3. Else → use the tier implied by `modes.rigor`
    (`minimal`→`minimal`, `standard`→`standard`, `full`→`full`;
-    `rigor` itself defaults to `minimal`)
+    `rigor` itself defaults to `standard`)
 ```
 
 `modes.workflow` has **no terminal default** — step 3 is the `rigor` expansion,
@@ -125,10 +125,10 @@ the expansion.) Per-system overrides read via
 | Tier | Token/time cost | Required before code | Best for |
 |------|----------------|---------------------|----------|
 | `full` | High | All 8 GDD sections per system, full architecture, all ADRs, art bible, UX specs per screen | Teams, commercial titles, learning the full pipeline |
-| `standard` | Balanced | 5 GDD sections per system, one architecture doc, critical ADRs, game concept, systems index | Projects that outgrew a brief - several interacting systems, or a design someone else implements |
-| `minimal` | Low | One-page `design/game-brief.md`; an engine before stories (its build-order field is the plan — no separate sprint plan) | **Default.** Jam projects, small scope, design already in your head |
+| `standard` | Balanced | 5 GDD sections per system, one architecture doc, critical ADRs, game concept, systems index | **Default.** Projects that outgrew a brief - several interacting systems, or a design someone else implements |
+| `minimal` | Low | One-page `design/game-brief.md`; an engine before stories (its build-order field is the plan — no separate sprint plan) | Jam projects, small scope, design already in your head |
 
-**Default**: `minimal` (the rationale block above `_yaml_helper_defaults` in
+**Default**: `standard` (the rationale block above `_yaml_helper_defaults` in
 `.claude/hooks/yaml-helper.sh` carries the reasoning and the ordering
 constraint). **Set by**: `/start` (via `modes.rigor`), `/project-settings`. **Locked to
 `project.yaml`** (not locally overridable — divergence would change which

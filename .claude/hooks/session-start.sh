@@ -82,11 +82,11 @@ fi
 if [ -z "$REVIEW_MODE" ] && [ -f "production/review-mode.txt" ]; then
     REVIEW_MODE=$(head -1 production/review-mode.txt 2>/dev/null | tr -d '[:space:]')
 fi
-# With nothing configured, rigor defaults to `minimal`, which resolves
-# review_mode to `solo` -- what every skill runs. `lean` here named a review
-# mode no skill was using.
+# With nothing configured, rigor defaults to `standard`, which resolves
+# review_mode to `lean` -- what every skill runs. Keep this fallback equal to
+# the rigor default's review mode (yaml-helper.sh, _yaml_helper_defaults).
 if [ -z "$REVIEW_MODE" ]; then
-    REVIEW_MODE="solo"
+    REVIEW_MODE="lean"
 fi
 echo ""
 echo "Review mode: $REVIEW_MODE"

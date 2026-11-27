@@ -50,7 +50,7 @@ Fixture defaults.
 ### Case 1: Happy Path — All 7 phases complete, season plan produced
 
 **Fixture:**
-- Resolved config block: `team.size: studio`, `automation: collaborative`, `workflow: standard` (pinned: unset resolves to minimal, whose next steps use the brief's build order instead of `/sprint-plan`; Case 6 covers that)
+- Resolved config block: `team.size: studio`, `automation: collaborative`, `workflow: standard` (pinned to keep the case off `minimal`, whose next steps use the brief's build order instead of `/sprint-plan`; Case 6 covers that)
 - `design/live-ops/economy-rules.md` exists with current economy configuration
 - `design/live-ops/ethics-policy.md` exists with the project ethics policy
 - Game concept document exists at its standard path

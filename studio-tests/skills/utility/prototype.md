@@ -108,8 +108,7 @@ Fixture defaults.
 - `design/gdd/game-concept.md` describes a 2D platformer; `project.yaml` has
   `engine.name: Godot` and `engine.language: GDScript`
 - `prototypes/` has no `grapple-hook-concept/`
-- Review mode: `solo`; `modes.workflow: standard` (pinned: unset resolves to
-  minimal, which routes PROCEED to `/create-stories` and `/dev-story` instead of
+- Review mode: `solo`; `modes.workflow: standard` (pinned to keep the case off `minimal`, which routes PROCEED to `/create-stories` and `/dev-story` instead of
   the step 7 list — Case 6 covers that route)
 - In the debrief the user reports the hypothesis CONFIRMED and answers PROCEED
 
@@ -203,7 +202,7 @@ Fixture defaults.
 
 **Fixture:**
 - Project is in Production
-- Review mode: `full`; `modes.workflow: standard` (pinned: unset resolves to minimal,
+- Review mode: `full`; `modes.workflow: standard` (pinned to keep the case off `minimal`,
   whose spike note and `active.md` wording Case 7 covers)
 - `production/sprints/sprint-004.md` is the current sprint and `active.md` shows it
 

@@ -38,8 +38,8 @@ each waits for its answer before the next step runs.
 
 **`docs.density`** — it controls per-section *depth*, where `workflow`
 controls which sections exist. `modes.rigor` sets both together; set
-`docs.density` explicitly to vary depth alone: `terse` (the default, via `rigor: minimal`) = one-line system descriptions;
-`balanced` = a brief paragraph per system + dependency notes (`rigor: standard`);
+`docs.density` explicitly to vary depth alone: `terse` (`rigor: minimal`) = one-line system descriptions;
+`balanced` = a brief paragraph per system + dependency notes (the default, via `rigor: standard`);
 `thorough` = full system-by-system rationale + relationship analysis. Apply it to
 every section you author.
 
@@ -413,7 +413,7 @@ After any individual GDD is completed:
 
 ## Collaborative Protocol
 
-**Applies in `collaborative` mode (the default).** For `guided` and
+**Applies in `collaborative` mode.** For `guided` and
 `autonomous` modes, see `.claude/docs/automation-modes.md` — the rules below
 describe what collaborative mode requires, not universal behavior.
 

@@ -41,9 +41,9 @@ pointers in the templates name the exact section to read.
 
 **`docs.density`** — it controls per-section *depth*, where `workflow`
 controls which screens are specced. `modes.rigor` sets both together; set
-`docs.density` explicitly to vary depth alone: `terse` (the default, via `rigor: minimal`) = wireframe descriptions +
+`docs.density` explicitly to vary depth alone: `terse` (`rigor: minimal`) = wireframe descriptions +
 interaction bullets; `balanced` = wireframes + paragraph descriptions of flows
-(`rigor: standard`); `thorough` = full prose including user-research summaries and
+(the default, via `rigor: standard`); `thorough` = full prose including user-research summaries and
 alternative flow considerations. Apply it to every section you author.
 
 ## 1. Parse Arguments & Determine Mode
@@ -152,7 +152,7 @@ When delegating to another agent via the `Agent` tool:
 
 ## Collaborative Protocol
 
-**In `collaborative` mode (the default).** For `guided` and `autonomous` modes,
+**In `collaborative` mode.** For `guided` and `autonomous` modes,
 see the per-mode rules in `.claude/docs/automation-modes.md` — the steps below
 describe what collaborative mode requires, not what applies universally.
 

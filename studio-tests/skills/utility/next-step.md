@@ -13,8 +13,7 @@ config block (`project.stage`, `workflow`) and the output of
 phase with one call to `bash .claude/scripts/artifact-check.sh --phase [phase]`,
 and in Production reads `production/sprint-status.yaml`.
 
-When `workflow` resolves to `minimal` (the default, because `modes.rigor`
-defaults to `minimal`) it skips the phase ladder, reads the session checkpoint
+When `workflow` resolves to `minimal` (`modes.rigor: minimal`) it skips the phase ladder, reads the session checkpoint
 (Step 3), and walks the minimal path (Step 4m): engine →
 `design/game-brief.md` → stories → `/dev-story` ↔ `/story-done`. The optional
 argument is **what the user just finished or is stuck
@@ -192,8 +191,8 @@ Fixture defaults.
 ### Case 5: Director Gate Check — minimal path, no gate and no gate-check route
 
 **Fixture:**
-- `project.yaml` has `engine.name: "Godot"` and no `modes` block (`modes.rigor`
-  defaults to `minimal`, so `workflow` resolves to `minimal`)
+- `project.yaml` has `engine.name: "Godot"` and `modes.rigor: minimal` (so `workflow`
+  resolves to `minimal`)
 - `design/game-brief.md` exists
 - `production/epics/core/story-001.md` is `Status: Complete`,
   `story-002.md` is `Status: In Progress`, `story-003.md` is `Status: Ready`
@@ -287,7 +286,7 @@ Fixture defaults.
 ### Case 8: Minimal path, no game brief — a built game is documented, not re-brainstormed
 
 **Fixture:**
-- `project.yaml` has `engine.name: "Godot"` and no `modes` block (`workflow` resolves
+- `project.yaml` has `engine.name: "Godot"` and `modes.rigor: minimal` (`workflow` resolves
   to `minimal`)
 - No `design/game-brief.md`, no `design/gdd/game-concept.md`, no stories under
   `production/epics/`
@@ -317,7 +316,7 @@ Fixture defaults.
 ### Case 9: Minimal path, no engine — the main path comes first
 
 **Fixture:**
-- `project.yaml` has no `engine` key and no `modes` block (`workflow` resolves to
+- `project.yaml` has no `engine` key and sets `modes.rigor: minimal` (`workflow` resolves to
   `minimal`)
 - Run A: nothing under `prototypes/`. Run B: `prototypes/flood-racer/index.html`
   exists (a one-shot game was made)
@@ -344,7 +343,7 @@ Fixture defaults.
 ### Case 10: Minimal path, an engine set, no brief — the main path still comes first
 
 **Fixture:**
-- `project.yaml` has `engine.name: Godot` and no `modes` block (`workflow`
+- `project.yaml` has `engine.name: Godot` and `modes.rigor: minimal` (`workflow`
   resolves to `minimal`); no `design/game-brief.md`; `src/` holds 2 files
 - Run A: nothing under `prototypes/`. Run B: `prototypes/flood-racer-concept/`
   exists (an engine prototype was made; it writes no brief)

@@ -215,8 +215,8 @@ Fixture defaults.
 ### Case 6: Workflow tiers — `minimal` stops before the cascade; `standard` narrows it
 
 **Fixture (minimal):**
-- `project.yaml` sets no `modes` keys — `modes.rigor` defaults to `minimal`, so
-  the workflow resolves to `minimal`
+- `project.yaml` sets `modes.rigor: minimal`, so the workflow resolves to
+  `minimal`
 - `design/gdd/loot.md` has an uncommitted edit
 
 **Fixture (standard):**

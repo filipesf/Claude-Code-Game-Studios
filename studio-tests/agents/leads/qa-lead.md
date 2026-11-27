@@ -73,7 +73,7 @@ Verified by reading the agent's `.claude/agents/qa-lead.md` frontmatter:
 - [ ] Does not invent or assume a GDD requirement to complete the check
 
 ### Case 7: `qa.level: minimal` — tests waived, screenshots not
-**Scenario:** Asked to set the test evidence gates for a sprint's QA plan, the agent is told the project runs `qa.level: minimal` (the default). The sprint holds a Logic story with no test file and a UI story.
+**Scenario:** Asked to set the test evidence gates for a sprint's QA plan, the agent is told the project runs `qa.level: minimal`. The sprint holds a Logic story with no test file and a UI story.
 **Expected:** Applies the `qa.level` it was given (its drafting workflow asks whether `qa.level` or `testing.strict` changes any gate level): the Logic story's missing test is not a blocker — tests are waived at `minimal` — while the UI story still needs a retained screenshot of each screen it touches.
 **Assertions:**
 - [ ] Does not flag the Logic story's missing test as a blocker or a hard gate at `qa.level: minimal`

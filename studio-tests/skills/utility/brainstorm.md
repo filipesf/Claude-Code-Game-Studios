@@ -5,7 +5,7 @@
 `/brainstorm` facilitates guided game concept ideation. It branches on the
 resolved `workflow` tier **first**:
 
-- **`minimal`** (the default — `modes.rigor` defaults to `minimal`) runs the
+- **`minimal`** (`modes.rigor: minimal`) runs the
   **Lean Brief flow**: 2–3 one-line concepts, one pick, the brief fields filled
   conversationally, and a one-page `design/game-brief.md` written after
   "Brief is ready. May I write it to `design/game-brief.md`?". No director gates
@@ -152,11 +152,11 @@ Fixture defaults.
 
 ---
 
-### Case 4: Solo Default — Minimal tier runs the Lean Brief flow
+### Case 4: Solo — Minimal tier runs the Lean Brief flow
 
 **Fixture:**
-- `project.yaml` has `engine.name` set and no `modes` block (`modes.rigor`
-  defaults to `minimal`: `workflow` → `minimal`, `review_mode` → `solo`)
+- `project.yaml` has `engine.name` set and `modes.rigor: minimal`
+  (`workflow` → `minimal`, `review_mode` → `solo`)
 - No `design/game-brief.md`, no `design/gdd/game-concept.md`
 
 **Input:** `/brainstorm roguelike`
@@ -241,7 +241,7 @@ Fixture defaults.
 ### Case 7: Lean Brief With No Engine — ends on `/prototype`, typed by the person
 
 **Fixture:**
-- `project.yaml` has no `engine:` block and no `modes` block (`workflow` → `minimal`)
+- `project.yaml` has no `engine:` block and sets `modes.rigor: minimal` (`workflow` → `minimal`)
 - No `design/game-brief.md`
 - The user types the hint below, picks a concept, and adds "no combat, it should
   be calm"; "you pick" for the rest; then `[A] Yes — write it`

@@ -164,7 +164,7 @@ it from what the user said in Phases 2 and 3, using the signals in
 | open world, RPG, sim, sandbox, factions, crafting, economy, MMO, multiplayer, many systems | `full` |
 | release, commercial, Steam, one clear core loop | `standard` |
 | jam, weekend, prototype, first game, small, just trying | `minimal` |
-| nothing above, or no idea yet | `minimal` (the default) |
+| nothing above, or no idea yet | `standard` (the default) |
 
 A path B hint is still a description: "some kind of open-world survival sim" is `full`.
 
@@ -228,7 +228,7 @@ value for this run.
 If `modes.automation` is already set, say "Automation is `[value]`" and go on. Otherwise ask:
 "Last one: how much should I confirm with you as we work?" Options:
 - `Guided (Recommended)`: I decide small things and still stop for big ones (scope changes,
-  deletions, schema changes).
+  deletions, schema changes). Also what an unset `modes.automation` resolves to.
 - `Collaborative`: I ask before each significant step and show drafts before writing.
 - `Autonomous`: I proceed and log decisions, stopping only for the always-ask categories. Fastest,
   most tokens.

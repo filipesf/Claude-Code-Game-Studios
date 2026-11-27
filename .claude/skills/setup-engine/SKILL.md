@@ -22,7 +22,7 @@ artifact this skill expects and the finish path it recommends in §12:
 - **`standard` / `full`** — the design artifact is `design/gdd/game-concept.md`
   and the finish path is the full pipeline.
 
-If the block did not render (shell preprocessing disabled), assume `minimal` (the default).
+If the block did not render (shell preprocessing disabled), assume `standard` (the default).
 
 Ask with the question tool. Without one, list the options numbered and end your turn
 to wait. A skipped or dismissed question is not an answer: ask again in plain text.

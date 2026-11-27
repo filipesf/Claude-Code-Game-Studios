@@ -41,9 +41,9 @@ Every `AskUserQuestion` call follows `.claude/docs/automation-modes.md`
 
 **`docs.density`** — it controls per-section *depth*, where `workflow`
 controls which sections exist. `modes.rigor` sets both together; set
-`docs.density` explicitly to vary depth alone: `terse` (the default, via `rigor: minimal`) = each section a bulleted list of
+`docs.density` explicitly to vary depth alone: `terse` (`rigor: minimal`) = each section a bulleted list of
 constraints + references; `balanced` = paragraphs explaining each visual choice
-(`rigor: standard`); `thorough` = full prose including style explorations, references, and
+(the default, via `rigor: standard`); `thorough` = full prose including style explorations, references, and
 rationale per choice. Apply it to every section you author.
 
 **`workflow`** (see `.claude/docs/workflow-modes.md`):
@@ -383,7 +383,7 @@ Assign letters A, B, C… only to the options actually included. Mark the most l
 
 ## Collaborative Protocol
 
-**Applies in `collaborative` mode (the default).** For `guided` and
+**Applies in `collaborative` mode.** For `guided` and
 `autonomous` modes, see `.claude/docs/automation-modes.md` — the rules below
 describe what collaborative mode requires, not universal behavior.
 

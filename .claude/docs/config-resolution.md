@@ -97,7 +97,7 @@ An inline --review flag, if passed, overrides review_mode.
 ```
 
 Every knob line ends with its **provenance** in parentheses. That is what makes a
-wrong value diagnosable — `review_mode: solo (rigor:minimal)` when `project.yaml` says
+wrong value diagnosable — `review_mode: lean (rigor:standard)` when `project.yaml` says
 `full` points straight at the problem.
 
 ## Resolution chain
@@ -163,8 +163,8 @@ default rather than propagating a nonsense mode into every skill.
 
 | Knob | Default |
 |---|---|
-| `modes.automation` | `collaborative` |
-| `modes.rigor` | `minimal` |
+| `modes.automation` | `guided` |
+| `modes.rigor` | `standard` |
 | `modes.automation_always_ask` | `scope_changes`, `file_deletions`, `schema_changes` |
 
 **The six knobs `rigor` fronts have no terminal default at all.** `modes.workflow`,
@@ -175,27 +175,24 @@ set the sub-knob. Their effective values come from the rigor level:
 
 | `modes.rigor` | `modes.workflow` | `docs.density` | `qa.level` | `modes.story_granularity` | `modes.review_mode` | `team.size` |
 |---|---|---|---|---|---|---|
-| `minimal` (default) | `minimal` | `terse` | `minimal` | `coarse` | `solo` | `individual` |
-| `standard` | `standard` | `balanced` | `standard` | `balanced` | `lean` | `individual` |
+| `minimal` | `minimal` | `terse` | `minimal` | `coarse` | `solo` | `individual` |
+| `standard` (default) | `standard` | `balanced` | `standard` | `balanced` | `lean` | `individual` |
 | `full` | `full` | `thorough` | `full` | `fine` | `full` | `studio` |
 
-Because `rigor` itself defaults to `minimal`, an unconfigured project resolves
-these six to the lean row. That default was `standard`; it changed because the
-heavier tier costs more to reach working code without producing a better
-result. See the rationale block above `_yaml_helper_defaults`
+Because `rigor` itself defaults to `standard`, an unconfigured project resolves
+these six to the `standard` row. Upstream defaults to `minimal`; this fork
+defaults to `standard`. See the rationale block above `_yaml_helper_defaults`
 in `.claude/hooks/yaml-helper.sh` for the reasoning and the ordering
-constraint. Raising the tier is one question in `/start` or one `/project-settings`
-call, and `settings-guidance.md § 4`'s upward triggers are written to fire from
-this starting state. (`team.size` is the one knob the flip does not move:
-`minimal` and `standard` both yield `individual`, and only `full` opts into the
-`studio` roster.)
+constraint. Lowering the tier is one answer in `/start` or one
+`/project-settings` call. (`team.size` is the one knob the choice does not
+move: `minimal` and `standard` both yield `individual`, and only `full` opts
+into the `studio` roster.)
 
-> **The flip DOES reach existing projects.** A `project.yaml` that sets some of
-> the six explicitly but never sets `rigor` keeps its explicit values and takes
-> the new `minimal` row for the rest -- so an unset `qa.level` that used to
-> resolve `standard` now resolves `minimal`.
-> Pin the old behaviour by setting `modes.rigor: standard` explicitly; see
-> UPGRADING.md.
+> **The default DOES reach existing projects.** A `project.yaml` that sets some
+> of the six explicitly but never sets `rigor` keeps its explicit values and
+> takes the `standard` row for the rest -- so an unset `qa.level` resolves
+> `standard`. Pin the lighter behaviour by setting `modes.rigor: minimal`
+> explicitly.
 
 `modes.workflow` is **fronted, not replaced**: it keeps
 `workflow_overrides.system_overrides`, which still beats the derived value.

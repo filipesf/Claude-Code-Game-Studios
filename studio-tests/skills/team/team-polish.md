@@ -108,7 +108,7 @@ Fixture defaults.
 ### Case 2: Performance Blocker — Frame budget violation cannot be fully resolved
 
 **Fixture:**
-- Resolved config block: `team.size: small`, `automation: collaborative`, `workflow: standard` (pinned: unset resolves to minimal, whose next step adds the issue to the brief's build order instead of `/sprint-plan update`; Case 8 covers that)
+- Resolved config block: `team.size: small`, `automation: collaborative`, `workflow: standard` (pinned to keep the case off `minimal`, whose next step adds the issue to the brief's build order instead of `/sprint-plan update`; Case 8 covers that)
 - Feature being polished: `particle-storm` VFX system
 - Phase 1 identifies a frame budget violation: particle-storm costs 12ms on target hardware (budget is 6ms for this system)
 - Phase 1's optimisation list assigns the particle work to technical-artist and an engine-level particle-update hot path to engine-programmer; after both are applied the cost is 9ms — still over the 6ms budget

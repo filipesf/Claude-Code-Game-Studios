@@ -36,8 +36,8 @@ Every `AskUserQuestion` call follows `.claude/docs/automation-modes.md`
 `automation_always_ask` categories always prompt).
 
 **`story_granularity`** — it sets how
-many stories to allocate per sprint, scaled by velocity: **2–4** at `coarse` (the default, via `rigor: minimal`),
-**6–10** at `balanced` (`rigor: standard`), **15–25** at `fine`. A Ready backlog
+many stories to allocate per sprint, scaled by velocity: **2–4** at `coarse` (`rigor: minimal`),
+**6–10** at `balanced` (the default, via `rigor: standard`), **15–25** at `fine`. A Ready backlog
 smaller than the range is planned whole — never padded with invented stories.
 
 **Review mode check** (before gates run):

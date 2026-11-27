@@ -23,7 +23,7 @@ context.
 ## 1. The knob that matters most: `modes.rigor`
 
 Almost every "what settings should I use?" question reduces to one choice:
-`modes.rigor` (`minimal` | `standard` | `full`, default `minimal`). It fronts six
+`modes.rigor` (`minimal` | `standard` | `full`, default `standard`). It fronts six
 sub-knobs — `modes.workflow`, `docs.density`, `qa.level`, `modes.story_granularity`,
 `modes.review_mode`, `team.size`. Recommend **rigor**, not the six; let the
 expansion do the rest. The full expansion table is in `effects-map.md § modes.rigor`.
@@ -62,16 +62,16 @@ an archetype and **pre-select** the recommendation rather than asking cold. Sign
 | open-world, RPG, sim, sandbox, faction, crafting, economy, MMO, multiplayer, "systems" | `full` |
 | jam, weekend, prototype, "first game", small, "just trying", experiment | `minimal` |
 | "release", "commercial", "on Steam", a single clear core loop | `standard` |
-| *ambiguous / nothing above* | `minimal` (the documented default) |
+| *ambiguous / nothing above* | `standard` (the documented default) |
 
 **Rules:** these are heuristics, never locks. Always confirm the pre-selection with
 the user in their own terms ("Sounds like a big systems game — I'd suggest `full`
 rigor; want that?"). If the user has **no concept yet** (exploring), do not seed
-`full` — default `minimal`, and revisit once a concept exists.
+`full` — default `standard`, and revisit once a concept exists.
 
 "No concept yet" means **no signal**, not a particular onboarding path. A rough
 one-line hint is still a description: if it trips the signals above, seed from the
-signal. Only fall back to `minimal`-for-exploring when the user has given you
+signal. Only fall back to `standard`-for-exploring when the user has given you
 nothing to map. (`/start` Phase 4 applies the same rule when it infers rigor for its
 Path A/B branch.)
 

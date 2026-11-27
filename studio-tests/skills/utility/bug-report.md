@@ -230,7 +230,7 @@ Fixture defaults.
 ### Case 7: Verify then Close — no test covers the bug, the user's play settles it
 
 **Fixture:**
-- `project.yaml` has no `modes` block (so `qa.level: minimal` — tests are waived)
+- `project.yaml` sets `modes.rigor: minimal` (so `qa.level: minimal` — tests are waived)
   and no `commands` block
 - `production/qa/bugs/BUG-0005.md`: Category `UI`, System `HUD`, "health bar does
   not update after healing", `**Status**: Fixed — Pending Verification`

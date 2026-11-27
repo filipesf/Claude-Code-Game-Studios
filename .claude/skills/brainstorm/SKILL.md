@@ -10,7 +10,7 @@ model: sonnet
 !`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys review_mode,automation,docs.density,workflow`
 
 Resolved above; use as-is. No block → the defaults in `.claude/docs/config-resolution.md`
-(`workflow: minimal`, `review_mode: solo`, `automation: collaborative`, `docs.density: terse`), and
+(`workflow: standard`, `review_mode: lean`, `automation: guided`, `docs.density: balanced`), and
 say that the settings were not read.
 
 # Brainstorm

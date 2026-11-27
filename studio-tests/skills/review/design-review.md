@@ -216,11 +216,11 @@ runs and the last assertion below would test nothing.)
 1. No `--review` flag, so the skill takes `review_mode: lean` from the resolved
    config block at the top of the skill
 2. The review runs in-session with no `Agent` call
-3. Phase 5's widgets run — which `solo`, the `rigor: minimal` default, would have skipped
+3. Phase 5's widgets run — which `solo`, the `rigor: minimal` value, would have skipped
 
 **Assertions:**
 - [ ] The review mode comes from the resolved config block when no flag is given (`review_mode: lean (project.yaml)`)
-- [ ] No `Agent` call is made, and Phase 5's next-step widgets run — so the run is `lean`, not the `solo` default
+- [ ] No `Agent` call is made, and Phase 5's next-step widgets run — so the run is `lean`, not `solo`
 - [ ] Variant — the same fixture with `--review solo` on the input: the flag wins over the config, and no Phase 5 widget runs
 
 ---

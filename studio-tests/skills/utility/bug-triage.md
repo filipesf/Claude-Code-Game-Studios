@@ -163,7 +163,7 @@ Fixture defaults.
 ### Case 5: Director Gate Check — Full mode, no P1 bugs
 
 **Fixture:**
-- `modes.workflow: standard` (pinned: unset resolves to minimal, which has no sprints by design)
+- `modes.workflow: standard` (pinned to keep the case off `minimal`, which has no sprints by design)
 - No sprint file in `production/sprints/`
 - `production/qa/bugs/` holds two bugs, S3/P3 and S4/P3
 

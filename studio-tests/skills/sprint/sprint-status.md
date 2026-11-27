@@ -187,11 +187,11 @@ Fixture defaults.
 
 ---
 
-### Case 6: Default Minimal Workflow — Build-order progress, no sprint files
+### Case 6: Minimal Workflow — Build-order progress, no sprint files
 
 **Fixture:**
 - `production/sprints/` does not exist
-- `project.yaml` sets neither `modes.rigor` nor `modes.workflow`, so the injected
+- `project.yaml` sets `modes.rigor: minimal` and no `modes.workflow`, so the injected
   block reads `workflow: minimal (rigor:minimal)`
 - The injected `story-status.sh` list reads:
   ```

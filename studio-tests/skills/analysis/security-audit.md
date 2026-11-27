@@ -62,7 +62,7 @@ Fixture defaults.
 ### Case 1: Happy Path — Single-player Godot project, no findings
 
 **Fixture:**
-- `project.yaml`: `engine.name: godot`, `engine.language: gdscript`, `platform.multiplayer: false`, `platform.online: false`, `modes.rigor: standard` (so `workflow` resolves to `standard`); `modes.automation` unset (collaborative)
+- `project.yaml`: `engine.name: godot`, `engine.language: gdscript`, `platform.multiplayer: false`, `platform.online: false`, `modes.rigor: standard` (so `workflow` resolves to `standard`); `modes.automation: collaborative`
 - `src/` holds the implemented game: 42 `.gd` files across core, gameplay, UI and save systems
 - `src/core/save_system.gd` opens saves with `FileAccess`, verifies a checksum, and bounds-checks every loaded value before use
 - No API keys, secrets, passwords or tokens anywhere in `src/` or `assets/`
@@ -148,7 +148,7 @@ Fixture defaults.
 **Fixture:**
 - `project.yaml`: `engine.name: godot`; no `platform` block at all
 - `src/networking/lobby.gd` defines `@rpc` functions `join_lobby()` and `send_chat()`
-- `modes.automation` unset (collaborative)
+- `modes.automation: collaborative`
 
 **Input:** `/security-audit`
 

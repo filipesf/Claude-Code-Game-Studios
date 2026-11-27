@@ -10,7 +10,7 @@ after explicit user approval via `AskUserQuestion`.
 
 The resolved `workflow` tier scopes the audit: `full` requires all 8 GDD sections,
 `standard` requires 5 (+ Formulas for numeric systems), and `minimal` — the
-default, since `modes.rigor` defaults to `minimal` — audits `design/game-brief.md`
+Fixture Defaults tier — audits `design/game-brief.md`
 instead and checks any existing GDD only advisorily, and the plan prescribes no
 infrastructure bootstrap (`/architecture-review`, `/create-control-manifest`,
 `/sprint-plan`, `/gate-check` are not on the minimal path). Fixtures that exercise the
@@ -207,7 +207,7 @@ Fixture defaults.
 ### Case 5: Director Gate Check — No gate; minimal tier scopes the audit to the brief
 
 **Fixture:**
-- `project.yaml` configures the engine and has no `modes` block (`workflow`
+- `project.yaml` configures the engine and sets `modes.rigor: minimal` (`workflow`
   resolves to `minimal`)
 - `design/game-brief.md` exists
 - `design/gdd/combat.md` exists and is missing `## Acceptance Criteria`

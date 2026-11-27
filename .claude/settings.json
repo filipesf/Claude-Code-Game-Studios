@@ -8,7 +8,7 @@
     "baseRef": "head"
   },
   "permissions": {
-    "defaultMode": "default",
+    "defaultMode": "auto",
     "allow": [
       "Bash(dir *)",
       "Bash(python -m pytest *)",

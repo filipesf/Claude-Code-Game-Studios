@@ -8,8 +8,8 @@
 >
 > The pipeline has 7 phases. At `rigor: standard` and `full`, each phase has
 > a formal gate (`/gate-check`) that must pass before you advance. At
-> `rigor: minimal` -- the default -- nothing requires a gate; see
-> [The Default Path](#the-default-path-rigor-minimal). The authoritative
+> `rigor: minimal` nothing requires a gate; see
+> [The Light Path](#the-light-path-rigor-minimal). `standard` is the default. The authoritative
 > phase sequence is defined in `.claude/docs/workflow-catalog.yaml` and read
 > by `/next-step`.
 
@@ -18,7 +18,7 @@
 ## Table of Contents
 
 1. [Quick Start](#quick-start)
-2. [The Default Path: Rigor Minimal](#the-default-path-rigor-minimal)
+2. [The Light Path: Rigor Minimal](#the-light-path-rigor-minimal)
 3. [Phase 1: Concept](#phase-1-concept)
 4. [Phase 2: Systems Design](#phase-2-systems-design)
 5. [Phase 3: Technical Setup](#phase-3-technical-setup)
@@ -150,7 +150,7 @@ production/           # Sprint plans, milestones, releases
 
 ---
 
-## The Default Path: Rigor Minimal
+## The Light Path: Rigor Minimal
 
 The main path starts with a game, not an engine:
 
@@ -170,8 +170,8 @@ with an engine set, `/prototype` builds a throwaway prototype in it instead.
 `/prototype --spike` is the quick test of one mechanic. `/brainstorm` helps when you
 have no idea yet.
 
-`modes.rigor` defaults to `minimal` (`/start` infers the tier from your description and shows it
-before saving; `/project-settings` changes it any time). At `minimal` the one-page brief
+`modes.rigor` defaults to `standard`; this path is `rigor: minimal`, which `/start` infers for a jam,
+prototype or first game and `/project-settings modes.rigor=minimal` sets any time. At `minimal` the one-page brief
 replaces the full concept doc, the systems decomposition and the per-system GDDs.
 
 Nothing on this path runs `/gate-check`, so `project.stage` stays at Concept --
@@ -1320,8 +1320,8 @@ These topics apply across all phases.
 ### Director Review Modes
 
 Director gates are specialist agents that review your work at key workflow steps.
-**By default none run.** `modes.review_mode` follows `modes.rigor`, and the
-default rigor, `rigor: minimal`, gives `solo`.
+**By default they run at phase gates only.** `modes.review_mode` follows `modes.rigor`, and the
+default rigor, `rigor: standard`, gives `lean`.
 
 | Mode | What runs | The default under | Best for |
 |------|-----------|-------------------|----------|

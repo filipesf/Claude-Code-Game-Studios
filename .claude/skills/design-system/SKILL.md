@@ -112,7 +112,7 @@ disruption.
 
 ## Collaborative Protocol
 
-**In `collaborative` mode (the default).** For `guided` and `autonomous`
+**In `collaborative` mode.** For `guided` and `autonomous`
 modes, see the per-mode rules in `.claude/docs/automation-modes.md` — the
 "Never" lines below describe what collaborative mode requires, not what
 applies universally.

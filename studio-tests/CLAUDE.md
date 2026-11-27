@@ -101,11 +101,12 @@ modes:
   sub-knob (`modes.workflow`, `modes.review_mode`, `qa.level`, …) wins over the
   `rigor` preset (`.claude/docs/config-resolution.md` § Defaults).
 - A case that says `project.yaml` sets no `modes` keys, or that there is no
-  `project.yaml`, runs without the block: it tests the unset defaults.
+  `project.yaml`, runs without the block: it tests the unset defaults
+  (`rigor: standard`, `automation: guided`).
 - There is no `project.local.yaml` unless the case names one.
 - A case whose expected behaviour changes with a setting pins that setting in
-  its own Fixture, with the reason — e.g. `modes.workflow: standard` (pinned:
-  unset resolves to minimal, which recommends the next build instead of a
+  its own Fixture, with the reason — e.g. `modes.workflow: standard` (pinned
+  to keep the case off `minimal`, which recommends the next build instead of a
   sprint).
 
 The block is pinned so that a change to the framework's defaults cannot

@@ -322,7 +322,7 @@ Verdict, first match wins:
 
 ## Collaborative Protocol
 
-**Applies in `collaborative` mode (the default).** For `guided` and
+**Applies in `collaborative` mode.** For `guided` and
 `autonomous` modes, see `.claude/docs/automation-modes.md` — the rules below
 describe what collaborative mode requires, not universal behavior.
 

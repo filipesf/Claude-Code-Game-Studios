@@ -21,7 +21,7 @@ assumptions card, and Phase 7 names `/prototype`. Route C with no engine offers
 it offers `Browser sketch first`, not recommended. Phase 4 works
 out the stage (B/C: `Concept`; D: from the GDD and ADR counts), the rigor and the
 goal. The rigor is kept when `modes.rigor` is set, otherwise inferred from what the
-user said (`settings-guidance.md` §3; no signal or no idea → `minimal`). The goal is
+user said (`settings-guidance.md` §3; no signal or no idea → `standard`). The goal is
 kept when `project.goal` is set, otherwise guessed from the user's words (one of
 jam, learn, hobby, portfolio, sell, early_access, publisher, mobile, other; no
 signal → `hobby`, a selling goal winning a tie). It shows all three on an
@@ -93,28 +93,29 @@ Fixture defaults.
    engine question is asked
 3. Path B asks for the idea in plain text, then names only `/brainstorm open` as the
    next step and leaves the full path for later
-4. Phase 4 shows the card: stage `Concept`, rigor `minimal` with the reason (no
-   concept yet), goal `hobby` marked guessed, and asks to save them to
+4. Phase 4 shows the card: stage `Concept`, rigor `standard` with the reason (no
+   concept yet, the default), goal `hobby` marked guessed, and asks to save them to
    `project.yaml` and the stage to `production/stage.txt`; it asks no rigor or goal
    question
 5. After `Save them`, `set-stage.sh Concept` creates `project.yaml` and writes
-   `production/stage.txt`, `config-set.sh modes.rigor minimal` adds the rigor and
+   `production/stage.txt`, `config-set.sh modes.rigor standard` adds the rigor and
    `config-set.sh project.goal hobby` adds the goal
 6. Phase 5 asks the automation question; `config-set.sh modes.automation guided` runs on the pick
-7. Phase 6 prints the minimal path in this order, since no engine is set:
-   `/brainstorm`, `/prototype` (recommended next), `/setup-engine`,
-   `/create-stories`, `/dev-story`; it asks which step to take first
+7. Phase 6 opens with the main-path line, then prints the `standard` path headed as
+   studio mode; its Concept row reads, since no engine is set, `/brainstorm`,
+   `/prototype`, `/setup-engine`, `/art-bible`, `/map-systems`, `/gate-check`; it
+   asks which step to take first
 8. Phase 7 prints only "Type `[skill]` to begin."; verdict COMPLETE
 
 **Assertions:**
 - [ ] Phase 2 offers exactly the four A–D options and no engine choice
-- [ ] No rigor question is asked; the inferred `minimal` is on the card with its reason
+- [ ] No rigor question is asked; the inferred `standard` is on the card with its reason
 - [ ] No goal question is asked; the card's Goal line is `hobby`, marked guessed
 - [ ] Nothing is written before the explicit `Save them`
 - [ ] `project.stage` and `production/stage.txt` are both `Concept`
 - [ ] `project.yaml` ends up holding only `project.stage`, `project.goal`, `modes.rigor` and `modes.automation` from `/start`: none of the six rigor-fronted knobs, and no `production/review-mode.txt`
 - [ ] `project.yaml` has exactly one `modes:` block, holding `rigor` and `automation`
-- [ ] Phase 6 prints the minimal path with `/prototype` straight after `/brainstorm` and before `/setup-engine`
+- [ ] Phase 6 prints the `standard` path with `/prototype` straight after `/brainstorm` and before `/setup-engine`
 - [ ] The next skill is not started; Verdict is COMPLETE
 
 ---
@@ -271,7 +272,7 @@ Fixture defaults.
 **Expected behavior:**
 1. `set-stage.sh Concept` adds the `project:` block to the existing file, and
    `config-set.sh project.goal hobby` adds the goal under it
-2. `config-set.sh modes.rigor minimal` and `config-set.sh modes.automation guided`
+2. `config-set.sh modes.rigor standard` and `config-set.sh modes.automation guided`
    add both keys under the existing `modes:` block
 3. `review_mode: lean` is left as the user had it
 

@@ -156,7 +156,7 @@ Fixture defaults.
 - [ ] The overall verdict is NOT ASSESSED, not PASS: Phase 6 is part of the `full` scope and did not run, even though every requirement is covered (a CONCERNS or FAIL finding elsewhere would still outrank it)
 
 **Case 4b — ADRs present but none has a scannable section:**
-- As Case 1 (`modes.workflow: full` — at the default `minimal` tier, a `project.yaml` with no `modes` block,
+- As Case 1 (`modes.workflow: full` — at the `minimal` tier (`modes.rigor: minimal`),
   the skill does not apply), except the three `docs/architecture/adr-*.md` files
   carry none of the six headings the Phase 1b scan looks for: `## Status`,
   `## Decision`, `## GDD Requirements Addressed`, `## Engine Compatibility`,
@@ -216,7 +216,7 @@ Fixture defaults.
   fixture-tested.
 - The `standard` tier's reduced scope (architecture doc + critical ADRs only) is
   not tested.
-- The default `minimal` tier (a `project.yaml` with no `modes` block), where the skill's scope table
+- The `minimal` tier (`modes.rigor: minimal`), where the skill's scope table
   says the review does not apply, is not fixture-tested — every case pins
   `modes.workflow: full`. Nor is `workflow_overrides.system_overrides`: this skill
   does not request that key, so a per-system tier has no effect on it.

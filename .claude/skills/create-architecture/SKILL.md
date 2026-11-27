@@ -29,9 +29,9 @@ Every `AskUserQuestion` call follows `.claude/docs/automation-modes.md`
 
 **`docs.density`** — it controls per-section *depth*, where `workflow`
 controls which sections exist. `modes.rigor` sets both together; set
-`docs.density` explicitly to vary depth alone: `terse` (the default, via `rigor: minimal`) = layer diagrams + decision bullets,
+`docs.density` explicitly to vary depth alone: `terse` (`rigor: minimal`) = layer diagrams + decision bullets,
 no essays; `balanced` = diagrams + paragraph explanations of layer choices
-(`rigor: standard`); `thorough` = full prose with rationale, trade-offs, and alternatives
+(the default, via `rigor: standard`); `thorough` = full prose with rationale, trade-offs, and alternatives
 considered per layer. Apply it to every section you author.
 
 **`workflow`** (see `.claude/docs/workflow-modes.md`):
@@ -87,7 +87,7 @@ considered per layer. Apply it to every section you author.
 
 ## Collaborative Protocol
 
-**Applies in `collaborative` mode (the default).** For `guided` and
+**Applies in `collaborative` mode.** For `guided` and
 `autonomous` modes, see `.claude/docs/automation-modes.md` — the rules below
 describe what collaborative mode requires, not universal behavior.
 

@@ -74,8 +74,8 @@ overriding the global config for that run only.
 | Mode | What runs |
 |------|-----------|
 | `full` | All gates active — every workflow step reviewed |
-| `lean` | PHASE-GATEs only (`/gate-check`) — per-skill gates skipped. The `rigor: standard` value |
-| `solo` | No director gates anywhere (game jams, prototypes, max speed). **Default** — the `rigor: minimal` value |
+| `lean` | PHASE-GATEs only (`/gate-check`) — per-skill gates skipped. **Default** — the `rigor: standard` value |
+| `solo` | No director gates anywhere (game jams, prototypes, max speed). The `rigor: minimal` value |
 
 **One exception:** `/team-narrative` runs ND-CONSISTENCY in every review mode
 whenever narrative-director is on the team — it is that pipeline's only

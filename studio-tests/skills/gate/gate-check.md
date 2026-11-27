@@ -14,8 +14,8 @@ verdict. On PASS with user confirmation it writes the new stage to
 governs all 6 phase transitions.
 
 The resolved config block at the top of the skill decides the tier. With no
-`project.yaml`, `modes.rigor` defaults to `minimal`, which resolves
-`workflow: minimal` and `review_mode: solo` — so every fixture below pins the
+`project.yaml`, `modes.rigor` defaults to `standard`, which resolves
+`workflow: standard` and `review_mode: lean` — so every fixture below pins the
 keys it depends on.
 
 ---

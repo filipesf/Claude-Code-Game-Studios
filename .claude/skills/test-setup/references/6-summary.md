@@ -29,8 +29,8 @@ Next steps:
    Source/<Module>/Private/Tests/[System]Test.cpp (Unreal), or
    tests/unit/[module].test.ts (Web)
 3. Run `/qa-plan sprint` before your first sprint to classify stories and set
-   test evidence requirements. At `workflow: minimal` — the default — skip
-   this: there are no sprints. At `qa.level: minimal`, also the default, tests
+   test evidence requirements. At `workflow: minimal` skip
+   this: there are no sprints. At `qa.level: minimal` tests
    are waived, so `/dev-story` writes none. Raise `qa.level` with `/project-settings`
    to have it write them
 4. `/smoke-check` before every QA hand-off

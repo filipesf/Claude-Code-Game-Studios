@@ -94,7 +94,7 @@ Fixture defaults.
 ### Case 2: Update — Fixed Bug Without a Regression Test
 
 **Fixture:**
-- `qa.level: standard`; `modes.workflow: standard` (pinned: unset resolves to minimal, where the next-sprint wording does not apply); `project.stage: Polish`
+- `qa.level: standard`; `modes.workflow: standard` (pinned to keep the case off `minimal`, where the next-sprint wording does not apply); `project.stage: Polish`
 - `production/sprints/sprint-007.md` is the current sprint plan; its one
   `Status: Complete` story is `production/epics/inventory/story-003.md`
 - `production/qa/bugs/BUG-0012.md` has `Status: Closed`, system `inventory`

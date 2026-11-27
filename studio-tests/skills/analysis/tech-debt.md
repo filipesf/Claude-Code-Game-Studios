@@ -60,7 +60,7 @@ Fixture defaults.
 ### Case 1: Happy Path — Scan appends new findings to an existing register
 
 **Fixture:**
-- `project.yaml`: `engine.name: godot`; `modes.automation` unset (collaborative)
+- `project.yaml`: `engine.name: godot`; `modes.automation: collaborative`
 - `docs/tech-debt-register.md` is in the skill's Debt Register Format and has 2 `Open` rows:
   - TD-001 — Code Quality, Files `src/core/save_system.gd`: a `# HACK` workaround for a save-path bug. That `HACK` comment is no longer in the file
   - TD-002 — Code Quality, Files `src/gameplay/combat.gd`: the `# TODO` comments in that file
@@ -159,7 +159,7 @@ Fixture defaults.
 
 **Fixture:**
 - `docs/tech-debt-register.md` exists with 4 entries
-- `modes.automation` unset (collaborative)
+- `modes.automation: collaborative`
 
 **Input:** `/tech-debt add`
 
@@ -229,7 +229,7 @@ Fixture defaults.
 ### Case 5: Prioritize in Full Review Mode — Scored, re-sorted, approved
 
 **Fixture:**
-- `project.yaml`: `modes.review_mode: full`; `modes.workflow: standard` (pinned: unset resolves to minimal, which recommends the next build instead of a sprint)
+- `project.yaml`: `modes.review_mode: full`; `modes.workflow: standard` (pinned to keep the case off `minimal`, which recommends the next build instead of a sprint)
 - `docs/tech-debt-register.md` has 4 entries: TD-001 High/S, TD-002 Low/L, TD-003
   Critical/M, TD-004 Med/— (Effort not yet estimated)
 
@@ -258,7 +258,7 @@ Fixture defaults.
 ### Case 5b: Prioritize at Workflow Minimal — Build next, not a sprint
 
 **Fixture:**
-- `project.yaml`: `modes.rigor: minimal` (workflow resolves to `minimal`, which has no sprints); `modes.automation` unset (collaborative)
+- `project.yaml`: `modes.rigor: minimal` (workflow resolves to `minimal`, which has no sprints); `modes.automation: collaborative`
 - `docs/tech-debt-register.md` has 3 `Open` entries: TD-001 High/S, TD-002 Low/L, TD-003 Critical/M
 - `design/game-brief.md` exists with a build order of three numbered items; no `production/sprints/` folder
 

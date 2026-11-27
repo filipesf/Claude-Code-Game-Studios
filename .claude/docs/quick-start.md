@@ -11,7 +11,7 @@ major engine subsystems. All design agents and templates are grounded in
 established game design theory (MDA Framework, Self-Determination Theory,
 Flow State, Bartle Player Types). Use whichever engine set matches your project.
 
-## The Default Path: Rigor Minimal
+## The Light Path: Rigor Minimal
 
 The main path starts with a game, not an engine:
 
@@ -30,8 +30,8 @@ The main path starts with a game, not an engine:
 an engine set, `/prototype` builds a throwaway prototype in it instead. `/prototype --spike`
 is the quick test of one mechanic. `/brainstorm` helps when you have no idea yet.
 
-`modes.rigor` defaults to `minimal` (`/start` infers it from what you describe and shows it
-before saving; `/project-settings` changes it any time). At `minimal` the one-page brief
+`modes.rigor` defaults to `standard`; this path is `rigor: minimal`, which `/start` infers for a jam,
+prototype or first game and `/project-settings modes.rigor=minimal` sets any time. At `minimal` the one-page brief
 stands in for the concept doc, systems decomposition and per-system GDDs.
 
 Nothing at `minimal` runs `/gate-check`, so `project.stage` stays at Concept.
@@ -240,8 +240,8 @@ Templates are in `.claude/docs/templates/`:
 **Don't know where to begin?** Run `/start`. It asks where you are and routes
 you to the right workflow. No assumptions about your game, engine, or experience level.
 
-The paths below walk the `standard`/`full` pipeline. At `rigor: minimal` (the
-default), follow [The Default Path](#the-default-path-rigor-minimal) instead.
+The paths below walk the `standard`/`full` pipeline. They are the default (`rigor: standard`). At
+`rigor: minimal`, follow [The Light Path](#the-light-path-rigor-minimal) instead.
 
 If you already know what you need, jump directly to the relevant path:
 

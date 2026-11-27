@@ -185,7 +185,7 @@ Fixture defaults.
 ### Case 4b: No Game Tests at `qa.level: minimal` — WAIVED, the build carries the verdict
 
 **Fixture:**
-- No `modes.rigor` set (the default, `minimal`, so `qa.level` resolves to `minimal`)
+- `modes.rigor: minimal` (so `qa.level` resolves to `minimal`)
 - Engine is Godot; no game test files under `tests/unit/`, `tests/integration/` or `tests/smoke/`
 - `commands.smoke` is `godot --headless --quit-after 5`; it exits 0 with no `SCRIPT ERROR` line
 - The user says the build was launched this session and confirms every Batch 1, Batch 2 and Batch 3 check

@@ -59,8 +59,8 @@ criteria to hit it:
 
 | `story_granularity` | ACs per story | Size |
 |---|---|---|
-| `coarse` (default, `rigor: minimal`) | 5-10 | a whole feature, multi-day |
-| `balanced` (`rigor: standard`) | 2-4 | one task, about one session |
+| `coarse` (`rigor: minimal`) | 5-10 | a whole feature, multi-day |
+| `balanced` (default, `rigor: standard`) | 2-4 | one task, about one session |
 | `fine` | 1 | one criterion; the story name restates it |
 
 **`docs.density`** sets the depth of each story's prose (context, implementation

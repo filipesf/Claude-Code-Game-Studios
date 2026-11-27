@@ -455,12 +455,12 @@ fi
 [ -f "$TP" ] && manual "Forbidden Patterns and Allowed Libraries stay in $TP — they have no project.yaml equivalent"
 
 # v1.0 had no `modes.rigor`; its fixed process level matches v1.1's `standard`.
-# v1.1 defaults `rigor` to `minimal`, and this script writes nothing it did not
-# read, so a migrated project lands on `minimal` — fewer required GDD sections,
-# terser docs, lighter test evidence, no director panels. That is a behaviour
-# change the upgrader never chose; say so in the one artifact they read first.
-warn "modes.rigor is not written — v1.1 defaults it to \`minimal\`, which is lighter than v1.0 behaved (v1.0 matched \`standard\`). To keep v1.0's process level, add \`modes: { rigor: standard }\` to project.yaml or run \`/project-settings modes.rigor=standard\`"
-manual "Decide \`modes.rigor\`: leave unset for the lighter v1.1 default, or pin \`standard\` to keep v1.0's process level"
+# This fork defaults `rigor` to `standard` (upstream v1.1 defaults to `minimal`),
+# and this script writes nothing it did not read, so a migrated project lands on
+# `standard` — the same process level v1.0 ran. Say so in the one artifact the
+# upgrader reads first, and name the lighter option.
+warn "modes.rigor is not written — it defaults to \`standard\`, which matches how v1.0 behaved. For the lighter path (no GDDs, terse docs, no director panels), add \`modes: { rigor: minimal }\` to project.yaml or run \`/project-settings modes.rigor=minimal\`"
+manual "Decide \`modes.rigor\`: leave unset for the \`standard\` default (v1.0's process level), or set \`minimal\` for the lighter path"
 
 # Report the STRING keys that land in the file as `null`, which the numeric
 # family above already does and this half never did.

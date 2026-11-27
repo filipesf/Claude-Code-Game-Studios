@@ -137,8 +137,8 @@ Extract:
 
 The effective mode is the one already resolved at the top of this skill via
 `resolve_config --keys review_mode`, which applies the full chain; with nothing
-set it follows `modes.rigor` — `solo` at `minimal` (the default), `lean` at
-`standard`, `full` at `full`. A `--review` argument overrides it for this
+set it follows `modes.rigor` — `solo` at `minimal`, `lean` at
+`standard` (the default), `full` at `full`. A `--review` argument overrides it for this
 run only.
 
 **Mode behavior:**
@@ -397,7 +397,7 @@ If any spawned agent returns BLOCKED or cannot complete:
 
 ## Collaborative Protocol
 
-**Applies in `collaborative` mode (the default).** For `guided` and
+**Applies in `collaborative` mode.** For `guided` and
 `autonomous` modes, see `.claude/docs/automation-modes.md` — the rules below
 describe what collaborative mode requires, not universal behavior.
 

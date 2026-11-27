@@ -56,7 +56,7 @@ Fixture defaults.
 
 **Fixture:**
 - `project.yaml` has `engine.name: Godot`, `performance.target_framerate: 60` and
-  `modes.workflow: standard` (pinned: unset resolves to minimal, which ends the run
+  `modes.workflow: standard` (pinned to keep the case off `minimal`, which ends the run
   steps with `/bug-triage full`, Case 6)
 - `design/gdd/game-concept.md` states the intended session length
 - The user approves the write

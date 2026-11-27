@@ -21,9 +21,9 @@ Every `AskUserQuestion` call follows `.claude/docs/automation-modes.md`
 
 **`docs.density`** — it controls per-section *depth*, where `workflow`
 controls which sections exist. `modes.rigor` sets both together; set
-`docs.density` explicitly to vary depth alone: `terse` (the default, via `rigor: minimal`) = bullet points, 2–5 lines per section,
+`docs.density` explicitly to vary depth alone: `terse` (`rigor: minimal`) = bullet points, 2–5 lines per section,
 skip rationale and preambles; `balanced` = paragraphs with light rationale
-(`rigor: standard`); `thorough` = full prose with rationale, examples, and alternatives
+(the default, via `rigor: standard`); `thorough` = full prose with rationale, examples, and alternatives
 considered. Apply it to every section you author. Mandated structures (the
 Formulas variable table, Given-When-Then acceptance criteria) are correctness
 requirements at every density — `terse` trims the surrounding prose, never the

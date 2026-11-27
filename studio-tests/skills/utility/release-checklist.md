@@ -71,7 +71,7 @@ Fixture defaults.
 - `src/` has 40 source files containing 3 TODO, 1 FIXME and 0 HACK comments
 - `production/milestones/` holds the current milestone
 - `production/qa/bugs/` holds `BUG-0003.md` (S1, `**Status**: Closed`) and
-  `BUG-0004.md` (S4, `**Status**: Open`); `modes.rigor` is unset (`workflow: minimal`)
+  `BUG-0004.md` (S4, `**Status**: Open`); `modes.rigor: minimal` (`workflow: minimal`)
 - CI test output exists
 
 **Input:** `/release-checklist pc`

@@ -16,8 +16,8 @@ project. A re-run for a target whose spec file exists updates that file in place
 (existing blocks and IDs kept, new assets appended) after "May I update".
 
 The resolved review mode decides who drafts: `full` spawns `art-director` and
-`technical-artist` in parallel, `lean` spawns `art-director` only, `solo` (the
-default, via `modes.rigor: minimal`) spawns no agents; `full` is also what
+`technical-artist` in parallel, `lean` spawns `art-director` only, `solo` (via
+`modes.rigor: minimal`) spawns no agents; `full` is also what
 `modes.rigor: full` resolves to. Every skipped agent is announced by name in
 the output. These are drafting consultations, not gates. The skill produces an
 artifact, not a judgement, so it has no run verdict; it closes with an
@@ -45,7 +45,7 @@ No gate IDs and no `/gate-check`. The review mode controls drafting agents only:
   `technical-artist` spawned in parallel
 - **Lean mode**: `art-director` only; the output says "technical-artist skipped —
   Lean mode: technical constraints not validated."
-- **Solo mode** (default at `modes.rigor: minimal`): no agents; the main session
+- **Solo mode** (`modes.rigor: minimal`): no agents; the main session
   derives specs from the art bible, and the output names both skipped agents and
   says technical constraints were not validated
 
@@ -180,10 +180,10 @@ Fixture defaults.
 
 ---
 
-### Case 5: Director Gate Check — Solo default, brief instead of art bible
+### Case 5: Director Gate Check — Solo, brief instead of art bible
 
 **Fixture:**
-- `project.yaml` has no `modes` block (review mode resolves to `solo` via `modes.rigor: minimal`)
+- `project.yaml` sets `modes.rigor: minimal` (review mode resolves to `solo`)
 - `design/game-brief.md` exists with a Label line
 - No `design/art/art-bible.md`
 - No character profile for `hero` in `design/narrative/` or `design/assets/entity-inventory.md`

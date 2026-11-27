@@ -58,7 +58,7 @@ Fixture defaults.
 - `project.yaml` has `engine.name: Godot`, so the code root is `src/`
 - `src/` holds game code; `.claude/agents/gameplay-programmer.md` exists
 - `production/sprints/sprint-005.md` exists; git log has recent commits
-- `modes.automation` is unset (defaults to `collaborative`)
+- `modes.automation: collaborative`
 
 **Input:** `/onboard gameplay-programmer`
 
