@@ -8,6 +8,42 @@ existing project on the older config files.
 
 ---
 
+## [Unreleased]
+
+**2D browser games from `/prototype` are built with Phaser 4, and a web project
+that uses Phaser gets its own specialist.**
+
+### Added
+
+- **2D one-shots are built with Phaser.** "Make me a game" in 2D now gives a
+  game drawn with Phaser 4.2.1: sprites, tweens and particles instead of
+  hand-written canvas drawing. It still opens with a double-click and plays
+  offline: Phaser is fetched once into the game's own `vendor/` folder (with
+  curl, or Node.js when there is no curl) and checked against a pinned hash,
+  with its origin and MIT licence recorded in `assets/provenance.yaml`. With no
+  network the game is built in plain Canvas 2D as before, and the handover
+  card says so. The rules still run on the fixed step with the seeded `rng()`,
+  so the same inputs replay the same game; Phaser's physics is for looks.
+  3D games stay on three.js and HTML-and-CSS games stay as they were.
+- **A Phaser one-shot grows with Phaser.** Keep going turns it into a web
+  project with `phaser` pinned in `package.json` and imported in the code, and
+  the same-seed run still has to match before anything else changes.
+- **`phaser-specialist`.** A new agent (50 in all) that knows Phaser 4, where
+  the model's habits are Phaser 3. A Web project on the Phaser starter gets it
+  as its code and UI specialist, and `/setup-engine` offers to add the Phaser
+  docs MCP server (`https://phaser.io/oss/docs/mcp`) to `.mcp.json` when you
+  choose that starter.
+
+### Changed
+
+- **Games you already have are left alone.** A Canvas 2D one-shot is changed,
+  checked and grown in Canvas 2D; nothing moves it to Phaser.
+- **The one-shot's check reads Phaser games.** It waits for a game whose
+  library starts after the page has loaded, and places text drawn through
+  WebGL on the screen; that text's contrast is not measured and reads `-`.
+
+---
+
 ## [1.3.0] — 2026-11-09
 
 **"Make me a game" is the main road: `/prototype` asks a few questions, writes a

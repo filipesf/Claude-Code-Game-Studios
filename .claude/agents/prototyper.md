@@ -113,7 +113,8 @@ With no engine set, `/prototype` builds a one-shot in the person's session (a bu
 an effort they name); it is not handed to you. When a brief hands you browser work anyway, build it the same way: run
 `bash .claude/scripts/one-shot-new.sh <name>` for the folder (`index.html`, `config.js`,
 `assets/`, `vendor/`, `evidence/`), keep every tuning value in `config.js`, write plain
-JavaScript (Canvas 2D; three.js for 3D, set up with `bash .claude/scripts/vendor-three.sh`), and
+JavaScript (Phaser 4 for 2D, with `--lib phaser`, or plain Canvas 2D when Phaser cannot be
+fetched; three.js for 3D, set up with `bash .claude/scripts/vendor-three.sh`), and
 look at it with `bash .claude/scripts/page-shot.sh` before you report.
 
 ### Engine Path

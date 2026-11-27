@@ -3,7 +3,7 @@
 > Part of `/prototype`. `SKILL.md` names when to read this file; the settings it
 > resolved and the rules under its later headings still apply here.
 
-**In this file:** The folder · config.js · Built to be checked · 3D · Origin lines and
+**In this file:** The folder · config.js · Built to be checked · 2D with Phaser · 3D · Origin lines and
 placeholders · The person's references · Never
 
 ## The folder
@@ -16,14 +16,15 @@ prototypes/<name>/
   brief.md       this game's brief: a copy of design/game-brief.md while that is this game's
   feel-log.md    a line per value tuned in the panel, written by one-shot-tune.sh
   assets/        images and sounds, and provenance.yaml (where each came from)
-  vendor/        libraries, kept in the folder (three.js for 3D)
+  vendor/        libraries, kept in the folder (Phaser for 2D, three.js for 3D)
   evidence/      screenshots and logs from the runs
   dist/          the shared build, made by one-shot-share.sh: no tweak panel; never committed
 ```
 
-It plays offline, from a double-click on `index.html`. Plain JavaScript, no build step: Canvas
-2D, three.js only when the look's `renderer:` is `webgl`, HTML and CSS when it is `dom`, and
-Web Audio for sound. Each file that can hold a comment keeps the starter's three header lines
+It plays offline, from a double-click on `index.html`. Plain JavaScript, no build step: Phaser 4
+for 2D (plain Canvas 2D when Phaser could not be fetched, and in a game built before Phaser was
+the default), three.js only when the look's `renderer:` is `webgl`, HTML and CSS when it is
+`dom`, and Web Audio for sound. Each file that can hold a comment keeps the starter's three header lines
 (PROTOTYPE - NOT FOR PRODUCTION, the Question, the Date) at the top.
 
 **One brief per game.** `design/game-brief.md` is the game being worked on; each game keeps its
@@ -67,6 +68,8 @@ Keep the starter's parts the checks read, whatever else changes:
 - the `figures` scene: every enemy kind and unit side by side, each named;
 - `window.game` (`scene`, `state`, `press`, `hold`, `step`) and the address options `scene=`,
   `seed=` and `manual=1`;
+- in a Phaser game, `window.game.where` too: it tells a check where each text shows;
+- **drawing never moves the game:** `step(0)` only draws, and `step(n, false)` only steps.
 
 Keep the game's own state in `state`, so `window.game.state` reports it: score, lives, level,
 whether the goal is reached.
@@ -74,6 +77,31 @@ whether the goal is reached.
 - **The scene name the checks look for:** `play` for the game itself.
 - **Game logic runs on the step,** never on a timer (`setTimeout`, `setInterval`) or the real
   clock, so a replay of the same inputs repeats the game exactly.
+
+## 2D with Phaser
+
+`one-shot-new.sh <name> --lib phaser` fetches Phaser 4.2.1 into `vendor/phaser.min.js` (one
+plain script, the global `Phaser`, about 1.4 MB, checked against a pinned hash) and makes the
+starter drawn with it. Read `docs/engine-reference/web/phaser.md` before writing Phaser code:
+the model knows Phaser 3.
+
+- **One Phaser scene draws every screen.** The game's own `scenes` (title, play, figures, pause,
+  over, results) each keep an `update(dt)`, the rules, and a `draw()`, which only puts that
+  scene's Phaser objects (`view.<scene>`, made in `Stage.create`) where `state` says.
+- **The rules run on the starter's `step()`,** with `rng()`. Phaser's tweens, timers, particles
+  and Arcade physics are for looks: they never decide a score, a hit or an ending. Arcade
+  physics in the rules only when `one-shot-grow.sh replay <name> --as reference` says
+  `exact yes` with it; otherwise keep collisions in `step()`.
+- **No loader.** `this.load.image(...)` fetches, and a page opened from disk is refused. Draw art
+  in code (`this.add.graphics()`, `generateTexture`, `textures.addCanvas`); a file in `assets/`
+  goes in as an `<img>` tag in the page and `this.textures.addImage(key, img)` once it loaded.
+- **Text is `this.add.text`,** never BitmapText. Keyboard is the starter's own key sets
+  (`pressed`, `down`); Phaser's pointer input is on. Sound is the starter's Web Audio.
+- **Phaser's own loop never runs.** The starter's loop steps Phaser (`headlessStep`, one `STEP`
+  each) and draws it (`drawFrame`); `window.game` appears once Phaser has started, and the
+  checks wait for it.
+- **`lib none <why>`:** Phaser could not be fetched; the plain Canvas 2D starter was made. Build
+  on it and say so. Never load Phaser from a CDN in the page.
 
 ## 3D
 

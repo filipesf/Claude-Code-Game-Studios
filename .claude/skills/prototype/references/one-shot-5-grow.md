@@ -105,6 +105,12 @@ same keys, values, ranges and seed) with its comments in `data/config-notes.md`,
 sets `window.CONFIG` from the data file and loads the tweak panel (`src/dev/tune.ts`) on the dev
 server only. Nothing is written over a file that is there (`EXISTS`).
 
+- **A `lib phaser <version>` row:** the game is drawn with Phaser, and the script carried it:
+  `package.json` and the lockfile are the web Phaser starter's (`phaser` pinned to that
+  version), the page's `vendor/phaser.min.js` tag is gone, and `src/main.js` starts with
+  `import * as Phaser from 'phaser'`. Nothing to install by hand; take the
+  `vendor/phaser.min.js` entry out of `assets/provenance.yaml`. The grown game's rendering is
+  Phaser 4: keep it through the TypeScript step (`docs/engine-reference/web/phaser.md`).
 - **`left` rows:** what it did not carry. A `vendor` file becomes a pinned npm dependency at
   the version `assets/provenance.yaml` records (`npm install --save-exact <package>@<version>`),
   imported where the game used it; with no version recorded, copy it into `assets/vendor/`,

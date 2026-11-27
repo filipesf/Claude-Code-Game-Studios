@@ -8,6 +8,11 @@
 # of a run by playing it again, and the cold play run plays one turn at a time this way. It
 # reports; what a row means is the skill's call.
 #
+# A game drawn with a library that starts after the page has loaded (Phaser, from vendor/) sets
+# window.game then: the driver waits for window.game.step, up to 400 ms of page time, inside the
+# half second the page gets before the picture. The words such a game draws through WebGL are
+# placed by its window.game.where(canvas), and their contrast reads "-".
+#
 # Usage: bash .claude/scripts/one-shot-run.sh <folder> <out.png> [--log TEXT | --bot end|lose]
 #            [--stop STEP] [--quiet STEP [--press KEY]] [--trace STEP] [--cap SECONDS]
 #            [--seed N] [--limit SECONDS] [--audio SECONDS] [--profile DIR] [--cold [--prev PNG]]
@@ -198,9 +203,9 @@ fi
 # Driver rows become TSV. The frame is measured again on each resize; only the last
 # measurement (measured, text, textunmapped, screen) is the frame in the screenshot.
 awk -F'\t' '
-  # Two console lines the check itself causes: its own pixel reads, and audio that a
-  # synthetic key press is not allowed to start.
-  $1 == "console" && ($3 ~ /^Canvas2D: Multiple readback operations/ || $3 ~ /^The AudioContext was not allowed to start/) { next }
+  # Three console lines the check itself causes: its own pixel reads (of a 2D canvas, and of a
+  # WebGL one in software), and audio that a synthetic key press is not allowed to start.
+  $1 == "console" && ($3 ~ /^Canvas2D: Multiple readback operations/ || $3 ~ /^The AudioContext was not allowed to start/ || $3 ~ /GL Driver Message .*GPU stall due to ReadPixels/) { next }
   {
     if ($1 == "console" && $3 ~ /^RUN\|/) { r = substr($3, 5); gsub(/\|/, "\t", r) } else r = $0
     n++; line[n] = r; split(r, f, "\t"); kind[n] = f[1]; if (f[1] == "measured") last = n

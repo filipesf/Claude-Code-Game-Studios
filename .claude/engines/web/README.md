@@ -43,6 +43,8 @@ Each starter folder holds `package.json` (the scaffold's, plus the library),
 `package-lock.json` (the scaffold's tree plus the library's) and `src/main.ts`.
 The three.js pin is the one `.claude/scripts/vendor-three.sh` bundles for a
 one-shot, so a one-shot that grows keeps its version: change both together.
+The Phaser pin is the one `.claude/scripts/vendor-phaser.sh` fetches for a 2D
+one-shot (version, size and SHA-256): change both together too.
 In each, two same-seed scripted runs match (the second Playwright test).
 
 ## The scripts
@@ -67,7 +69,9 @@ itch.io's limits. To let friends play it, on a hidden itch.io page or a web link
 `/prototype`'s grow step (`references/one-shot-5-grow.md`) turns a one-shot into a
 web project through `.claude/scripts/one-shot-grow.sh`. It takes the scaffold's
 tooling (`package.json`, the lockfile, the three configs, `src/hook.ts`) but not
-its page, square game, values or tests, and two files from `grow/`:
+its page, square game, values or tests, and two files from `grow/`. A one-shot
+drawn with Phaser (`vendor/phaser*.js`) takes `starters/phaser/`'s `package.json`
+and lockfile instead of the scaffold's, so Phaser arrives as a pinned dependency:
 
 | File | What it is for |
 |---|---|

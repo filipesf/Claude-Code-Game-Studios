@@ -15,7 +15,10 @@
 #        bash .claude/scripts/one-shot-grow.sh accept <name> [--root DIR]
 #   guard    the four grow conditions (the grow's guard), each a row; writes nothing
 #   copy     the web scaffold's tooling, then the one-shot's page, script, values, assets and
-#            feel log, still JavaScript (the guard runs first; a failed check writes nothing)
+#            feel log, still JavaScript (the guard runs first; a failed check writes nothing).
+#            A one-shot drawn with Phaser (vendor/phaser*.js) takes the web Phaser starter's
+#            package.json and lockfile, so Phaser is a pinned dependency: its vendor script tag
+#            goes, and main.js imports it
 #   replay   the same-seed scripted run. --as reference plays the one-shot twice, and keeps the
 #            first as the reference; --as copy or --as typescript plays dist-single/index.html
 #            (npm run build:single) and compares it with the reference. bot.js's BOT.end plays,
@@ -57,6 +60,8 @@
 #          config_lost <key> <why>                    a value JSON cannot hold (a function...)
 #          gitignore <line> added                      a scaffold line the .gitignore lacked
 #          left     <what> <detail>                   not carried: the skill's (vendor, scripts)
+#          lib      phaser <version>                  a Phaser one-shot: the dependency in
+#                                                     package.json, imported at the top of main.js
 #          NEEDS    npm_install npm ci
 #  replay: run <which> <rows file> <png> <exit>       one row a run (one-shot-run.sh's exit)
 #          exact yes | exact no <row>                 reference: the second run against the first
@@ -222,7 +227,11 @@ copy() {
   # The scaffold's tooling, from a copy made in a temp folder: package.json (named after the
   # game), the lockfile, the three configs and the game-state hook. Its page, its square game,
   # its values and its tests are not taken: the one-shot's take their place.
-  bash "$HERE/web-scaffold.sh" --root "$t/s" --title "$title" > "$t/scaffold.tsv" 2>&1 || { cat "$t/scaffold.tsv" >&2; exit 1; }
+  # A one-shot drawn with Phaser takes the Phaser starter's package.json and lockfile (the
+  # scaffold's, plus the pinned library); the starter's own game is not taken either.
+  PHASER=0; ls "$OS"/vendor/phaser*.js >/dev/null 2>&1 && PHASER=1
+  if [ "$PHASER" = 1 ]; then set -- --starter phaser; else set --; fi
+  bash "$HERE/web-scaffold.sh" --root "$t/s" --title "$title" "$@" > "$t/scaffold.tsv" 2>&1 || { cat "$t/scaffold.tsv" >&2; exit 1; }
   for f in package.json package-lock.json; do
     # The lockfile names the package twice: at its top and as packages[""].
     awk -v s="$slug" '{ gsub(/"name": "web-game"/, "\"name\": \"" s "\""); print }' "$t/s/$f" > "$t/w/$f"
@@ -243,18 +252,23 @@ copy() {
   # The page: the one-shot's markup and styles; its header, config.js and tune.js tags go, and
   # its one inline script becomes main.js in the code root.
   HASCFG=0; [ -f "$OS/config.js" ] && HASCFG=1
-  tr -d '\r' < "$OS/index.html" | awk -v page="$t/w/index.html" -v js="$t/w/main.js" -v cfg="$HASCFG" -v croot="$CROOT" '
+  tr -d '\r' < "$OS/index.html" | awk -v page="$t/w/index.html" -v js="$t/w/main.js" -v cfg="$HASCFG" -v croot="$CROOT" -v phaser="$PHASER" '
     BEGIN { print "// The game: the one-shot'"'"'s script, carried over as it was. The grow step splits it" > js
             print "// by what the code does and moves it to TypeScript." > js
+            if (phaser) print "import * as Phaser from '"'"'phaser'"'"';" > js
             if (cfg) print "import '"'"'./config.js'"'"';" > js; print "" > js }
     /^[ \t]*<!--[ \t]*(PROTOTYPE - NOT FOR PRODUCTION|Question:|Date:)/ && NR <= 6 { next }
     inl { if ($0 ~ /^[ \t]*<\/script>[ \t]*$/) { inl = 0; next } print > js; next }
     /^[ \t]*<script[ \t]+src="(\.\/)?(config|tune)\.js"[ \t]*><\/script>[ \t]*$/ { next }
+    phaser && /^[ \t]*<script[ \t]+src="(\.\/)?vendor\/phaser[^"]*\.js"[ \t]*><\/script>[ \t]*$/ { next }
     !moved && /^[ \t]*<script>[ \t]*$/ { inl = 1; moved = 1; print "<script type=\"module\" src=\"./" croot "/main.js\"></script>" > page; next }
     /<script/ { tag = $0; sub(/^[ \t]+/, "", tag); print "left\tscript\t" tag }
     { print > page }
     END { if (!moved) print "left\tscript\tno inline script was found: " croot "/main.js holds only the config import" }' > "$t/left"
   cat "$t/left"
+  if [ "$PHASER" = 1 ]; then
+    printf 'lib\tphaser\t%s\n' "$(tr -d '\r' < "$t/s/package.json" | sed -n 's/^[[:blank:]]*"phaser":[[:blank:]]*"\([^"]*\)".*/\1/p' | head -1)"
+  fi
   put index.html "$t/w/index.html" || rc=1
   put "$CROOT/main.js" "$t/w/main.js" || rc=1
   if [ "$HASCFG" = 1 ]; then
@@ -313,7 +327,9 @@ copy() {
     ( cd "$OS" && find assets -type f ) | while IFS= read -r f; do put "$f" "$OS/$f" || exit 1; done || rc=1
   fi
   if [ -d "$OS/vendor" ]; then
-    ( cd "$OS" && find vendor -type f ) | while IFS= read -r f; do printf 'left\tvendor\t%s\n' "$f"; done
+    ( cd "$OS" && find vendor -type f ) | while IFS= read -r f; do
+      case "$PHASER:$f" in 1:vendor/phaser*.js) ;; *) printf 'left\tvendor\t%s\n' "$f" ;; esac # Phaser is the lib row
+    done
   fi
 
   # The feel log, with no prototype header: the grown files are the game now.
@@ -411,12 +427,13 @@ accept() {
 
 # ---- record --------------------------------------------------------------------------------
 record() {
-  local eng ver
+  local eng ver lib
   eng=$(yget engine.name project.yaml | tr -d '\r')
   case "$eng" in "["*|*"TO BE CONFIGURED"*) eng="" ;; esac
   ver=$(tr -d '\r' < package.json 2>/dev/null | sed -n 's/^[[:blank:]]*"vite":[[:blank:]]*"\([^"]*\)".*/\1/p' | head -1)
+  lib=$(tr -d '\r' < package.json 2>/dev/null | sed -n 's/^[[:blank:]]*"phaser":[[:blank:]]*"\([^"]*\)".*/\1/p' | head -1)
   if [ -n "$eng" ]; then
-    if [ "$eng" = Web ]; then printf 'engine\tkept\tWeb\n'; claude_md "$ver"; else printf 'engine\tset\t%s\n' "$eng"; fi
+    if [ "$eng" = Web ]; then printf 'engine\tkept\tWeb\n'; claude_md "$ver" "$lib"; else printf 'engine\tset\t%s\n' "$eng"; fi
     return 0
   fi
   [ -f project.yaml ] || { printf 'engine\tnot_written\tno project.yaml\n'; return 0; }
@@ -433,22 +450,23 @@ record() {
     END { flush(); if (!found) { print ""; print "engine:"; print "  name: \"Web\""; if (ver != "") print "  version: \"" ver "\"" } }' > project.yaml.grow || { rm -f project.yaml.grow; exit 1; }
   mv project.yaml.grow project.yaml || exit 1
   printf 'engine\twritten\tWeb\t%s\n' "${ver:--}"
-  claude_md "$ver"
+  claude_md "$ver" "$lib"
 }
 
 # CLAUDE.md on a Web project, as /setup-engine writes it: the ENGINE-REFERENCE-IMPORT line points
 # at the web reference, and each Technology Stack line still a placeholder ([CHOOSE...] or
 # [SPECIFY...]) gets Web's. A line already filled in is left as it is. The template ships with
 # no import line until an engine is set, so with none the line goes in right after the marker
-# comment's closing -->.
-claude_md() { # claude_md <vite version>
+# comment's closing -->. A game drawn with Phaser (a phaser dependency in package.json) names it
+# on the Engine line.
+claude_md() { # claude_md <vite version> [<phaser version>]
   [ -f CLAUDE.md ] || { printf 'claude_md\tnot_written\tno CLAUDE.md\n'; return 0; }
-  tr -d '\r' < CLAUDE.md | awk -v ver="$1" '
+  tr -d '\r' < CLAUDE.md | awk -v ver="$1" -v lib="${2:-}" '
     /^@docs\/engine-reference\/[a-z]+\/VERSION\.md/ && !imp { imp = 1; pend = 0; print "@docs/engine-reference/web/VERSION.md"; next }
     pend { pend = 0; if (!imp) { imp = 1; print "@docs/engine-reference/web/VERSION.md" } }
     /ENGINE-REFERENCE-IMPORT/ && !mk { mk = 1 }
     mk == 1 && /-->/ { mk = 2; pend = 1; print; next }
-    /^- \*\*Engine\*\*: \[/ { print "- **Engine**: Web" (ver != "" ? " (Vite " ver ")" : ""); next }
+    /^- \*\*Engine\*\*: \[/ { print "- **Engine**: Web" (ver != "" ? " (Vite " ver (lib != "" ? ", Phaser " lib : "") ")" : (lib != "" ? " (Phaser " lib ")" : "")); next }
     /^- \*\*Language\*\*: \[/ { print "- **Language**: TypeScript"; next }
     /^- \*\*Build System\*\*: \[/ { print "- **Build System**: Vite — `npm run build` for `dist/`, `npm run build:single` for one self-contained HTML file"; next }
     /^- \*\*Asset Pipeline\*\*: \[/ { print "- **Asset Pipeline**: plain files in `assets/`, imported in the code"; next }

@@ -70,10 +70,44 @@ Phaser runs its own loop (`game.loop`, a `TimeStep` on requestAnimationFrame).
 that both methods exist in 4.2.1 (3); **[J]** that this gives repeatable runs
 — not verified: show two same-seed runs match before calling a replay exact.
 
+## In a one-shot
+
+`/prototype`'s 2D one-shot is one HTML page opened from disk, with Phaser as a plain script
+(`.claude/scripts/vendor-phaser.sh`; starter:
+`.claude/docs/templates/one-shot-phaser/index.html`). Verified in headless Chrome on
+2026-11-27 with the 4.2.1 build.
+
+- **The global build:** `dist/phaser.min.js` (1,375,976 bytes) sets `window.Phaser`; no
+  import, no bundler. **[S]** (npm)
+- **No loader on `file://`:** `this.load.*` fetches with XHR, which a page opened from disk is
+  refused. Make textures in code (`graphics.generateTexture(key, w, h)`,
+  `textures.addCanvas(key, canvas)`), or from an `<img>` tag once it has loaded
+  (`textures.addImage(key, img)`). `Text` works; `BitmapText` needs a loaded font. **[S]** (4)
+- **Boot is asynchronous:** the game waits for the page and for its three built-in textures,
+  so the first scene's `create()` runs after the page's `load` event. The starter sets
+  `window.game` there, and a check waits for `window.game.step`. **[S]** (3)
+- **Stepping without drawing:** `game.headlessStep(time, delta)` runs one update with no
+  render; `renderer.preRender()`, `game.scene.render(renderer)`, `renderer.postRender()` draws
+  with no update (what `game.step()` does after its update). The starter replaces
+  `game.loop.start`, so Phaser's own loop never runs, and steps it from a fixed-step loop.
+  **[S]** (3)
+- **Repeatable runs:** with every step exactly 1/60 s and `Math.random` seeded by the check, two
+  same-input runs of the starter with a tween and a particle burst drew the same frames
+  (`one-shot-grow.sh replay --as reference`: `exact yes`), and the grown single-file build
+  matched them. **[S]** for that game; **[J]** for others: show `exact yes` before relying
+  on it. Config `seed: [String(n)]` seeds `Phaser.Math.RND`; `Phaser.Math.Between` and the
+  particle emitter read `Math.random`.
+- **Arcade physics is for looks.** Rules (hits, scores, endings) stay on the game's own fixed
+  step with its seeded `rng()`; put Arcade in the rules only after `exact yes` with it. **[J]**
+- **Text is a texture:** each `Text` draws on a canvas of its own (`text.canvas`), then on the
+  game's through WebGL, and only when it changes (`updateText()`). **[S]** (5)
+
 ## Sources
 
 1. https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md
 2. https://github.com/phaserjs/phaser/releases (v4.0.0, v4.1.0, v4.2.0, v4.2.1)
 3. https://github.com/phaserjs/phaser/blob/v4.2.1/src/core/Game.js ; `src/core/TimeStep.js`
+4. https://github.com/phaserjs/phaser/blob/v4.2.1/src/textures/TextureManager.js
+5. https://github.com/phaserjs/phaser/blob/v4.2.1/src/gameobjects/text/Text.js
 
 npm: `registry.npmjs.org/phaser` (versions, `exports`, `types`).

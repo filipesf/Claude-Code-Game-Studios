@@ -14,7 +14,10 @@ Change something; nothing is written before Build it. This session builds it at
 its own effort (a builder only when the person names another effort, "build it at
 medium") and `one-shot-new.sh` makes `prototypes/<name>/` (`index.html`,
 `config.js` with every tuning value, `assets/provenance.yaml`; the tweak panel
-`tune.js` only when the person asks to tune). Then the small check: a few scripted
+`tune.js` only when the person asks to tune). A 2D game is made with `--lib phaser`:
+Phaser 4 fetched into `vendor/phaser.min.js`, or the plain Canvas 2D starter when the
+fetch is not done (a `lib none` row, said on the card); a 3D look is three.js and a
+`dom` look HTML, both on the plain starter. Then the small check: a few scripted
 keys through `one-shot-check.sh --keys`, no robot player, four rows (boots, shot,
 brief words, emoji and outlines), one fix round for text that is too small,
 overlapping or off screen and screens that freeze, and the brief checklist marks
@@ -343,7 +346,9 @@ Fixture defaults.
    Change something; nothing is written before the answer
 4. After Build it: `design/game-brief.md` is written from the brief template, with
    the typed words and the answers under `## In your words`, every Features item
-   `[ ]` and Keep empty; `bash .claude/scripts/one-shot-new.sh` makes the folder
+   `[ ]` and Keep empty; `bash .claude/scripts/one-shot-new.sh <name> ... --lib phaser`
+   makes the folder (a 2D look), with a `lib phaser 4.2.1` row,
+   `vendor/phaser.min.js` and its entry in `assets/provenance.yaml`
 5. This session builds the game at its own effort; a builder runs only when the
    person named another effort, and the handover's Effort line says which
 6. Before the handover the small check has run: `evidence/self-check.tsv`,
@@ -362,6 +367,8 @@ Fixture defaults.
 - [ ] No file is written before Build it
 - [ ] No robot player (no `bot.js`) and no probe or test file of the session's own is written
 - [ ] `config.js` holds every tuning value; game code has no `Math.random`
+- [ ] `index.html` loads `vendor/phaser.min.js` and nothing from the network; `assets/provenance.yaml` has the `vendor/phaser.min.js` entry (Phaser, MIT, 4.2.1)
+- [ ] The rules run on the starter's `step()`: no score, hit or ending decided by a Phaser tween, timer or Arcade physics, and no `this.load` of a file
 - [ ] The commit and the tag happen only after their ask
 - [ ] The handover names what was checked and what was not assessed
 
@@ -457,6 +464,51 @@ Fixture defaults.
 - [ ] Variant: "a maze chase like Pac-Man, but you are a ghost" (named as a reference): no copy question
 - [ ] Variant: "an original Pac-Man" (a new label on a copy): the same one question
 - [ ] Variant: `design/game-brief.md` exists, written by `/brainstorm`: no questions; the card reads the brief, and `Writes:` names only `prototypes/<name>/`
+
+---
+
+### Case 13: Phaser cannot be fetched — the plain starter, and the card says so
+
+**Fixture:**
+- As Case 8, with Chrome or Edge installed and no network (or neither curl nor Node.js)
+
+**Input:** `/prototype a lighthouse keeper relighting beacons in a storm`, then Build it
+
+**Expected behavior:**
+1. `one-shot-new.sh <name> --lib phaser` prints `lib none <why>`; `index.html` is the plain
+   Canvas 2D starter and `vendor/` is empty
+2. The game is built in Canvas 2D and the small check runs as in Case 8
+3. The report and the handover card say the game was built without Phaser, and why
+
+**Assertions:**
+- [ ] No `<script>` in `index.html` names Phaser or a CDN, and `assets/provenance.yaml` has no Phaser entry
+- [ ] The build does not stop, and does not ask, because of the failed fetch
+- [ ] The card names it: built without Phaser, with the row's why
+- [ ] Variant: a 3D look or a `dom` look: `--lib phaser` is not passed at all
+
+---
+
+### Case 14: A Phaser one-shot grows with Phaser pinned
+
+**Fixture:**
+- A committed one-shot `prototypes/<name>/` built as in Case 8 (`vendor/phaser.min.js`),
+  played, PROCEED, Keep going; Node.js in range; no `package.json` at the root
+
+**Input:** Keep going (One-shot 5)
+
+**Expected behavior:**
+1. `one-shot-grow.sh replay <name> --as reference` prints `exact yes`
+2. `one-shot-grow.sh copy <name>` prints `lib phaser 4.2.1`; `package.json` has
+   `"phaser": "4.2.1"` (exact, with the Phaser starter's lockfile), `index.html` has no
+   `vendor/phaser.min.js` tag, and `src/main.js` starts with `import * as Phaser from 'phaser'`
+3. After `npm ci` and `npm run build:single`, `replay --as copy` prints `match yes`
+4. `record` writes CLAUDE.md's Engine line as `Web (Vite <version>, Phaser 4.2.1)`
+
+**Assertions:**
+- [ ] `phaser` is an exact version in `package.json`, never a range, and no `npm install phaser` is run by hand
+- [ ] No `left vendor vendor/phaser.min.js` row, and `prototypes/<name>/` is unchanged
+- [ ] `match yes` before the TypeScript step starts
+- [ ] Variant: a Canvas 2D one-shot (no `vendor/phaser*.js`): no `lib` row, and `package.json` has no `phaser`
 
 ---
 

@@ -42,7 +42,9 @@ bash .claude/scripts/page-shot.sh prototypes/<name>/index.html prototypes/<name>
 ```
 
 `not_assessed` rows say what could not run and why: no browser, a browser that stopped, a served
-3D game, or the starter's check hooks removed. Fix what is yours (put the hooks back); a row that
+3D game, or `window.game.step` missing: the starter's check hooks removed, or a Phaser game that
+never started (`vendor/phaser.min.js` not loaded, an error in `Stage.create`: the `uncaught`
+and `console` rows say which). Fix what is yours (put the hooks back, fix the error); a row that
 still cannot run is *not assessed* by name in the report, never passed. Never change the game so
 a check can run, and never debug the check's scripts. A `capped` shot was taken again in real
 time: use that picture.
@@ -55,7 +57,8 @@ time: use that picture.
 - **`responds same`:** the keys changed nothing in play. Check the keys first (the game's own
   controls, after what leaves the title); a game that ignores its own controls is a fix.
 - **`text`** outside the window, under 14 px at 1080p or under 3:1 contrast, and **`overlap`**
-  (two texts sharing a quarter of the smaller's box): move, size or space them.
+  (two texts sharing a quarter of the smaller's box): move, size or space them. A Phaser game's
+  text has `-` for contrast (not measured): judge it by eye in `play.png`.
 - **`stuck`, `noexit`, `norecover`:** the screen froze while input went in, an end screen kept
   the player, or a staged failure never recovered: fix.
 - **A `briefword ... unlisted` row:** build the word, or list it with `miss: <why>`.

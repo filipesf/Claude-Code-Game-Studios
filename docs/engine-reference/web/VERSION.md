@@ -44,6 +44,11 @@ its own lockfile.
   bundles three.js 0.186.1 into one plain script (`.claude/scripts/vendor-three.sh`,
   `.claude/skills/prototype/references/one-shot-files.md`), so a one-shot that
   grows into a web project keeps its three.js version. Change both together.
+- **The one-shot uses the same Phaser.** A 2D one-shot is drawn with Phaser 4.2.1,
+  fetched as `dist/phaser.min.js` by `.claude/scripts/vendor-phaser.sh`, which pins
+  the version, the size and a SHA-256; `one-shot-grow.sh` gives a Phaser one-shot
+  the Phaser starter's `package.json`. Change the script's pin and the starter's
+  together, and run a replay (`phaser.md`, "In a one-shot").
 
 Sources: the npm registry (`registry.npmjs.org/<package>`: `time`, `engines`,
 `peerDependencies`, `types`), read 2026-10-29. **[S]** — sourced: read in the

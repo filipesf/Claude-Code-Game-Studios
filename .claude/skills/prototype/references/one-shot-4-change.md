@@ -52,6 +52,10 @@ a new look), make it all at once, with no time or cost estimate.
 **A change does what the note says.** Offer a bigger rework only when they ask for one, and never
 recommend one.
 
+**A change is made in the library the game was built with:** Phaser where `vendor/phaser.min.js`
+is there, plain Canvas 2D or three.js otherwise. Never move a game to another library in a
+change, and never offer to.
+
 - **They ask to split it** (now or before you start): make the first round as this file says,
   accept or undo it, and hand back to play. The next round waits for their word, and their notes
   after play may change it. Never offer or suggest rounds yourself.

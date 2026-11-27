@@ -18,6 +18,7 @@ of the template to the next.
 ## Table of Contents
 
 - [Upgrade Strategies](#upgrade-strategies)
+- [v1.3.0 → next (unreleased)](#v130--next-unreleased)
 - [v1.2.0 → v1.3.0](#v120--v130)
 - [v1.1.3 → v1.2.0](#v113--v120)
 - [v1.1.2 → v1.1.3](#v112--v113)
@@ -171,6 +172,42 @@ Best when: you didn't use git to set up the template (just downloaded a zip).
    file the list marks as yours, such as `.claude/docs/technical-preferences.md`.
 3. For files under **"Merge carefully"**, open both versions side-by-side
    and manually merge the structural changes while keeping your content.
+
+---
+
+## v1.3.0 → next (unreleased)
+
+**Key themes:** 2D one-shots are built with Phaser 4; a `phaser-specialist`
+agent for web projects that use Phaser
+
+### What Changed
+
+| Category | Changes |
+|----------|---------|
+| **2D one-shots** | `/prototype` builds a 2D browser game with Phaser 4.2.1: `one-shot-new.sh --lib phaser` fetches `dist/phaser.min.js` into the game's `vendor/` through the new `vendor-phaser.sh` (curl, or Node.js when there is no curl; checked against a pinned SHA-256) and fills the new `templates/one-shot-phaser/` starter. With no network, or neither curl nor Node.js, the plain Canvas 2D starter is made and the card says so. 3D games (three.js) and `dom` looks are unchanged. A one-shot you already have stays in the library it was built with |
+| **Grow** | `one-shot-grow.sh copy` gives a Phaser one-shot the web Phaser starter's `package.json` and lockfile (`phaser` pinned), and imports it in `src/main.js` |
+| **Checks** | `one-shot-driver.js` waits for `window.game.step` when a library starts after the page has loaded, and places WebGL-drawn text through the game's `window.game.where(canvas)`; such text reads `-` for contrast. A Canvas 2D one-shot is checked as before |
+| **Phaser specialist** | New agent `phaser-specialist` (50 agents). A Web project on the Phaser starter gets it as its code and UI specialist, and `/setup-engine` offers to write the `phaser-docs` MCP server (`https://phaser.io/oss/docs/mcp`) to `.mcp.json` |
+
+### Files: Safe to Overwrite
+
+```
+.claude/scripts/**                           ← new: vendor-phaser.sh; changed:
+                                               one-shot-new.sh, one-shot-run.sh,
+                                               one-shot-driver.js, one-shot-grow.sh
+.claude/docs/**                              ← new: templates/one-shot-phaser/
+.claude/skills/prototype/**                  ← SKILL.md pre-approves
+                                               vendor-phaser.sh
+.claude/skills/setup-engine/**
+.claude/agents/phaser-specialist.md          ← new
+.claude/agents/prototyper.md
+.claude/engines/web/**                       ← hook.ts gains an optional where()
+docs/engine-reference/web/**                 ← phaser.md: "In a one-shot"
+studio-tests/**
+```
+
+Nothing to merge by hand and nothing to delete. `vendor/phaser.min.js` is
+fetched into each game's folder when it is built; the template ships no copy.
 
 ---
 

@@ -10,9 +10,14 @@ check · 6 The report
 
 ## 1. Who builds
 
-1. Run `bash .claude/scripts/one-shot-new.sh <name> --question "<the brief's Question>" --title
-   "<the title>"`. It makes `prototypes/<name>/` from the lean starter and copies the brief
-   there. When the brief lives in `prototypes/<name>/brief.md` alone (One-shot 1, section 1),
+1. Pick the library from the brief's Look and references: `renderer: webgl` (3D) is three.js
+   and `renderer: dom` is HTML and CSS, both on the plain starter; any other look is 2D, built
+   with Phaser: add `--lib phaser`. Run `bash .claude/scripts/one-shot-new.sh <name> --question
+   "<the brief's Question>" --title "<the title>" [--lib phaser]`, with a 10-minute timeout
+   when it fetches Phaser. It makes `prototypes/<name>/` from the lean starter and copies the
+   brief there. A `lib none <why>` row means Phaser could not be fetched and the plain Canvas
+   2D starter was made: build on it, and say so in the report and on the card ("built without
+   Phaser: <why>"). When the brief lives in `prototypes/<name>/brief.md` alone (One-shot 1, section 1),
    write it there now as the card showed it, over any copy the script made of
    `design/game-brief.md`, which is the other game's. An `exists` row means the folder is
    already there: ask One-shot 1 section 6's question (carry on with that game, or a new one
@@ -84,6 +89,13 @@ And how to build:
 - **Keep the starter's check hooks:** the fixed step, the clock hook, `window.game` (`scene`,
   `state`, `press`, `hold`, `step`) and the scene names `play` and `figures`: the small check
   plays through them.
+- **2D with Phaser** (a `lib phaser` row; `vendor/phaser.min.js` is there): read
+  `docs/engine-reference/web/phaser.md` first, its "In a one-shot" section and the Phaser 3
+  lines that break. The global `Phaser`; no `this.load` of files (a page opened from disk is
+  refused): draw art in code, and a `use` file goes in as an `<img>` and
+  `textures.addImage`. `this.add.text`, never BitmapText. The rules stay on the starter's
+  `step()`; Phaser's tweens, particles and Arcade physics are for looks only. Keep the
+  starter's `drawFrame()`, `step()` and `where()` as they are.
 - **3D:** run `bash .claude/scripts/vendor-three.sh prototypes/<name> [add-on ...]` with a
   10-minute timeout, then follow its `mode` row (`bundled`: a `<script src="vendor/three.js">`
   above config.js; `served`: an import map, and the report gives the `serve` command). Under the

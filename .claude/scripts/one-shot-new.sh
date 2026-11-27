@@ -5,15 +5,23 @@
 # what the checks read. The tweak panel (tune.js) is its one add-on, never in the first build:
 # --add tune.js copies it into a game that exists, and its opening comment says how to wire it.
 #
+# --lib phaser makes the same starter drawn with Phaser (templates/one-shot-phaser/index.html)
+# and runs vendor-phaser.sh, which fetches the pinned Phaser into vendor/. When that fetch is
+# not done (offline, no curl and no Node.js), the plain Canvas 2D starter is made instead and
+# the lib row says why. config.js and tune.js are the same for both.
+#
 # /prototype's one-shot runs it once, before the build, and then edits the files it made. It
 # never overwrites: a folder that already exists is reported and left alone, so a second game
 # or a resumed build is the skill's question, not this script's.
 #
-# Usage: bash .claude/scripts/one-shot-new.sh <name> [--question TEXT] [--title TEXT] [--root DIR]
+# Usage: bash .claude/scripts/one-shot-new.sh <name> [--question TEXT] [--title TEXT]
+#                                             [--lib phaser|none] [--root DIR]
 #        bash .claude/scripts/one-shot-new.sh <name> --add tune.js [--root DIR]
 #   <name>           the folder name: lower-case letters, digits and hyphens, at most 40
 #   --question TEXT  the prototype's question, written into each file's header
 #   --title TEXT     the game's title; defaults to the name with spaces for hyphens
+#   --lib LIB        phaser: the starter drawn with Phaser 4, the library in vendor/; none (the
+#                    default): plain Canvas 2D, nothing fetched
 #   --add tune.js    into prototypes/<name>/, which must exist: copy the tweak panel, never over
 #                    one already there; its opening comment says how to wire it, and its
 #                    header takes the question from the game's config.js
@@ -27,6 +35,8 @@
 #   added    <path>            --add: tune.js copied in
 #   kept     <path>            --add: already there, left as it is
 #   dir      <path>            vendor, evidence
+#   lib      phaser <version> | none <why>   --lib phaser only: the library the starter is drawn
+#                              with; none: the fetch was not done, and the plain starter was made
 #   exists   prototypes/<name> (exit 4; nothing written)
 #
 # Exit codes: 0 made; 1 the starter is missing or a write failed, or --add found no folder;
@@ -39,11 +49,12 @@ LC_ALL=C
 export LC_ALL
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-NAME=""; QUESTION=""; TITLE=""; ROOT_ARG=""; ADD=""
+NAME=""; QUESTION=""; TITLE=""; ROOT_ARG=""; ADD=""; LIB=none
 while [ $# -gt 0 ]; do
   case "$1" in
     --question) [ $# -ge 2 ] || { echo "one-shot-new: --question needs a value" >&2; exit 2; }; QUESTION="$2"; shift 2 ;;
     --title) [ $# -ge 2 ] || { echo "one-shot-new: --title needs a value" >&2; exit 2; }; TITLE="$2"; shift 2 ;;
+    --lib) [ $# -ge 2 ] || { echo "one-shot-new: --lib needs a value: phaser or none" >&2; exit 2; }; LIB="$2"; shift 2 ;;
     --add) [ $# -ge 2 ] || { echo "one-shot-new: --add needs a file: tune.js" >&2; exit 2; }; ADD="$ADD $2"; shift 2 ;;
     --root) [ $# -ge 2 ] || { echo "one-shot-new: --root needs a value" >&2; exit 2; }; ROOT_ARG="$2"; shift 2 ;;
     -h|--help) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
@@ -56,11 +67,14 @@ case "$NAME" in
   *[!a-z0-9-]*|-*|"") echo "one-shot-new: '$NAME' is not a folder name: use lower-case letters, digits and hyphens, starting with a letter or digit" >&2; exit 3 ;;
 esac
 [ "${#NAME}" -le 40 ] || { echo "one-shot-new: '$NAME' is longer than 40 characters" >&2; exit 3; }
+case "$LIB" in phaser|none) ;; *) echo "one-shot-new: --lib is phaser or none" >&2; exit 2 ;; esac
+[ -z "$ADD" ] || [ "$LIB" = none ] || { echo "one-shot-new: --lib goes with a new game, not --add" >&2; exit 2; }
 
 ROOT="${ROOT_ARG:-$HERE/../..}"
 [ -d "$ROOT" ] || { echo "one-shot-new: no such folder: $ROOT" >&2; exit 1; }
 ROOT="$(cd "$ROOT" && pwd)"
 LEAN="$HERE/../docs/templates/one-shot-lean"
+PHASER="$HERE/../docs/templates/one-shot-phaser"
 REL="prototypes/$NAME"
 DEST="$ROOT/$REL"
 if [ -n "$ADD" ]; then # the tweak panel, into a game that exists
@@ -77,6 +91,10 @@ else
   for f in $FILES; do
     [ -f "$LEAN/$f" ] || { echo "one-shot-new: the starter is missing: $LEAN/$f" >&2; exit 1; }
   done
+  if [ "$LIB" = phaser ]; then
+    [ -f "$PHASER/index.html" ] || { echo "one-shot-new: the starter is missing: $PHASER/index.html" >&2; exit 1; }
+    [ -f "$HERE/vendor-phaser.sh" ] || { echo "one-shot-new: vendor-phaser.sh is missing beside this script" >&2; exit 1; }
+  fi
   if [ -e "$DEST" ]; then printf 'exists\t%s\n' "$REL"; exit 4; fi
 fi
 # An add-on with no --question takes the game's own, from its config.js header.
@@ -127,10 +145,7 @@ fi
 mkdir -p "$DEST/assets" "$DEST/vendor" "$DEST/evidence" || { echo "one-shot-new: cannot make $REL" >&2; exit 1; }
 printf 'created\t%s\n' "$REL"
 printf 'time\t%s\n' "$(date '+%Y-%m-%d %H:%M:%S')"
-for f in $FILES; do
-  fill "$LEAN/$f" "$DEST/$f" || { echo "one-shot-new: cannot write $REL/$f" >&2; exit 1; }
-  printf 'file\t%s\n' "$REL/$f"
-done
+# The origin file first: vendor-phaser.sh adds the library's entry to it.
 cat > "$DEST/assets/provenance.yaml" <<'EOF' || { echo "one-shot-new: cannot write $REL/assets/provenance.yaml" >&2; exit 1; }
 # Where each file in assets/ and vendor/ came from, one entry per file. The field names are the
 # provenance record's, so the entries carry over when the game grows.
@@ -144,7 +159,26 @@ cat > "$DEST/assets/provenance.yaml" <<'EOF' || { echo "one-shot-new: cannot wri
 #   ships: true               # false for a file only the build uses
 #   placeholder: true         # until it is replaced; leave the line out otherwise
 EOF
+# The library next: the page is the Phaser starter's only when the library is in vendor/.
+LIBROW=""; PAGE="$LEAN"
+if [ "$LIB" = phaser ]; then
+  VEND=$(bash "$HERE/vendor-phaser.sh" "$REL" --root "$ROOT"); VRC=$?
+  if [ "$VRC" = 0 ] && [ -f "$DEST/vendor/phaser.min.js" ]; then
+    PAGE="$PHASER"
+    LIBROW="phaser	$(sed -n 's/^PHASER_VERSION=//p' "$HERE/vendor-phaser.sh" | head -1)"
+  else
+    WHY=$(printf '%s\n' "$VEND" | awk -F'\t' '$1 == "not_done" { print $2; exit }')
+    LIBROW="none	Phaser was not fetched (${WHY:-vendor-phaser.sh stopped with $VRC}): the plain Canvas 2D starter was made"
+  fi
+fi
+for f in $FILES; do
+  src="$LEAN/$f"; [ "$f" = index.html ] && src="$PAGE/$f"
+  fill "$src" "$DEST/$f" || { echo "one-shot-new: cannot write $REL/$f" >&2; exit 1; }
+  printf 'file\t%s\n' "$REL/$f"
+done
 printf 'file\t%s\n' "$REL/assets/provenance.yaml"
+[ "$PAGE" = "$PHASER" ] && printf 'file\t%s\n' "$REL/vendor/phaser.min.js"
+[ -n "$LIBROW" ] && printf 'lib\t%s\n' "$LIBROW"
 printf 'dir\t%s\n' "$REL/vendor" "$REL/evidence"
 if [ -f "$ROOT/design/game-brief.md" ]; then
   cp "$ROOT/design/game-brief.md" "$DEST/brief.md" || { echo "one-shot-new: cannot copy the brief" >&2; exit 1; }

@@ -3,7 +3,8 @@
 // shows nothing to page snapshots, so Playwright drives the game through here.
 //
 //   window.game         scene, state, press(code), hold(code, on), step(n, draw); with the
-//                       core loop marked (loop()), events too
+//                       core loop marked (loop()), events too; where(canvas) when text is
+//                       drawn through WebGL
 //   window.GAME_CLOCK   a clock a check may inject before the game starts
 //   window.GAME_AUDIO   an AudioContext a check may inject
 //   ?manual=1           the loop does not run; only step() moves the game
@@ -26,6 +27,12 @@ export interface GameHook {
   step(n?: number, draw?: boolean): void;
   /** The core loop's log: the loop() steps (act, result, reward). A check empties it after each step. */
   readonly events?: unknown[];
+  /**
+   * Where a canvas the game draws as a WebGL texture (a Phaser Text's own canvas) shows, in
+   * window pixels, and on which canvas; null when it is not on screen. A check places the text
+   * it measured on that canvas with it.
+   */
+  where?(canvas: HTMLCanvasElement): { x: number; y: number; width: number; height: number; on?: HTMLCanvasElement } | null;
 }
 
 /** A clock in seconds. */

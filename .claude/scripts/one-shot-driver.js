@@ -37,6 +37,9 @@
 // gets and each save it makes, and marks the spans where state.staged is set.
 // The pressure row: the game's state.margin through play (1 safe, 0 lost), its lowest, where,
 // its mean and the share of play at or under 0.25; numbers only, never how hard it feels.
+// A game whose library starts after the page has loaded (Phaser) sets window.game then: the run
+// waits for window.game.step. Text such a game draws through WebGL is placed by
+// window.game.where(canvas), and its contrast reads "-".
 (function () {
   'use strict';
   var q = new URLSearchParams(location.search);
@@ -312,7 +315,7 @@
           clip: [Math.max(0, r.left), Math.max(0, r.top), Math.min(innerWidth, r.right), Math.min(innerHeight, r.bottom)] };
       }
       var b = blits.get(canvas);
-      if (!b) return null;
+      if (!b) return placed(canvas, box, scale);
       var bx = [b.dx + (box[0] - b.sx) * b.kx, b.dy + (box[1] - b.sy) * b.ky, b.dx + (box[2] - b.sx) * b.kx, b.dy + (box[3] - b.sy) * b.ky];
       box = corners(b.m, bx[0], bx[1], bx[2], bx[3]);
       scale *= b.ky * Math.hypot(b.m.c, b.m.d);
@@ -320,11 +323,24 @@
     }
     return null;
   }
+  // A canvas the game draws as a WebGL texture (a Phaser Text's own canvas) is never drawn onto
+  // another canvas, so no blit says where it went: the game's hook says, window.game.where(canvas)
+  // giving its rectangle in the window (x, y, width, height, and on: the canvas it shows on).
+  // Its contrast is not measured: what is behind it is in the WebGL picture, not on its canvas.
+  function placed(canvas, box, scale) {
+    var at = null, gh = window.game;
+    try { at = gh && typeof gh.where === 'function' ? gh.where(canvas) : null; } catch (e) { at = null; }
+    if (!at || !(at.width > 0) || !(at.height > 0) || !canvas.width || !canvas.height) return null;
+    var kx = at.width / canvas.width, ky = at.height / canvas.height;
+    var r = at.on && at.on.getBoundingClientRect ? at.on.getBoundingClientRect() : { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+    return { box: [at.x + box[0] * kx, at.y + box[1] * ky, at.x + box[2] * kx, at.y + box[3] * ky], ky: ky * scale, placed: true,
+      clip: [Math.max(0, r.left), Math.max(0, r.top), Math.min(innerWidth, r.right), Math.min(innerHeight, r.bottom)] };
+  }
   function textRows(scene) {
     var groups = [];
     texts.forEach(function (tx) {
       var w = toWindow(tx.canvas, tx.box);
-      var item = { s: tx.s, ratio: tx.ratio, mapped: !!w };
+      var item = { s: tx.s, ratio: w && w.placed ? null : tx.ratio, mapped: !!w };
       if (w) {
         item.box = w.box; item.clip = w.clip;
         item.h = tx.glyph * w.ky * 1080 / innerHeight;
@@ -621,10 +637,22 @@
   }
 
   // ---- The run --------------------------------------------------------------------------
+  // A library that starts after the page has loaded (Phaser) sets window.game then, so the run
+  // waits for window.game.step: 40 looks 10 ms apart, 400 ms of page time, inside the half
+  // second one-shot-run.sh gives the page before the picture. A game with its hook at load
+  // starts at once, as before.
   window.addEventListener('load', function () {
+    var looks = 0;
+    (function wait() {
+      var g = hookless || window.game;
+      if ((g && typeof g.step === 'function') || ++looks > 40) return run();
+      realSetTimeout(wait, 10);
+    })();
+  });
+  function run() {
     var g = hookless || window.game;
     if (hookless) row('hookless', window.game ? 'the game has window.game; its own loop is stepped' : 'no window.game: the game is stepped through its own loop');
-    if (!g || typeof g.step !== 'function') { row('not_assessed', 'window.game.step is missing: the starter check hooks were removed'); row('done', 0, '-', 'no hooks'); return; }
+    if (!g || typeof g.step !== 'function') { row('not_assessed', 'window.game.step is missing: the starter check hooks were removed, or the game never started (a library that did not load)'); row('done', 0, '-', 'no hooks'); return; }
     var loopHook = !hookless && !!window.game && ('events' in window.game);
     var mode = q.get('bot') ? 'bot' : 'log', want = q.get('bot'), bot = null, log = null;
     if (mode === 'bot') {
@@ -729,5 +757,5 @@
     measureFrame();
     window.addEventListener('resize', measureFrame);
     renderAudio(stepNo * STEP, function () {});
-  });
+  }
 })();
