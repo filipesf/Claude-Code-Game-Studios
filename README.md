@@ -144,7 +144,7 @@ Hooks fail gracefully if optional tools are missing — you just lose validation
 
 | Engine | `engine.name` | Code root | Notes |
 |--------|---------------|-----------|-------|
-| **Web** | `Web` | `src/` | The default for a new project. A one-shot needs no engine at all; a grown game is a web project. `/setup-engine web` offers a starter: nothing extra, three.js, Phaser or PixiJS |
+| **Web** | `Web` | `src/` | The default for a new project. A one-shot needs no engine at all; a grown game is a web project. `/setup-engine web` offers a starter: Phaser (recommended), nothing extra, three.js or PixiJS |
 | **Godot 4** | `Godot` | `src/` | GDScript, C# or GDExtension |
 | **Unity** | `Unity` | `Assets/` | Unity compiles only `Assets/` and `Packages/` |
 | **Unreal Engine 5** | `Unreal` | `Source/<Module>/` | C++ and Blueprints |

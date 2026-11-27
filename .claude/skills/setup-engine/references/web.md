@@ -113,15 +113,16 @@ The tools need `^22.12 || ^24 || >=26`.
   Node." Found too old, name the version found.
 - **In range:** say so in one line and go on.
 
-**The starter: one question.** Ask it once, with "none" first and recommended
+**The starter: one question.** Ask it once, with Phaser first and recommended
 (the question tool where there is one, else a short numbered list in plain text):
 
 > What should the game be built with? You can add a library later, like any
 > other package.
-> 1. **Nothing extra (recommended):** the browser's own drawing and sound. Enough
->    for most 2D games, and the least to learn.
-> 2. **three.js:** for a game in 3D.
-> 3. **Phaser:** a 2D game framework, with sprites, physics and scenes built in.
+> 1. **Phaser (recommended):** a 2D game framework, with sprites, physics and
+>    scenes built in.
+> 2. **Nothing extra:** the browser's own drawing and sound. Enough for most 2D
+>    games, and the least to learn.
+> 3. **three.js:** for a game in 3D.
 > 4. **PixiJS:** fast 2D drawing, for many moving pictures and effects.
 
 When the person's own words already name one of the three, take it and say so

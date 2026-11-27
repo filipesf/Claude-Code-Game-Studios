@@ -27,7 +27,7 @@ otherwise run them as its own tests.
 
 ## Starters
 
-`/setup-engine web` asks one question, the starter, with "nothing extra" first
+`/setup-engine web` asks one question, the starter, with Phaser first
 and recommended. A starter is the same small game drawn with a library:
 `web-scaffold.sh --starter <name>` copies its three files instead of the
 scaffold's, and every other file is the scaffold's, the tests included.
